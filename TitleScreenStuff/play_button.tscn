@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://b16y6kba8pj08"]
+
+[ext_resource type="Texture2D" uid="uid://ejblnmuqjvp2" path="res://assets/Titlescreen Assets/Play button.png" id="1_yumuk"]
+
+[node name="PlayButton" type="Button" unique_id=1266843774]
+custom_minimum_size = Vector2(385, 86)
+offset_right = 60.0
+offset_bottom = 23.0
+scale = Vector2(41.17, 41.17)
+icon = ExtResource("1_yumuk")
+flat = true
+icon_alignment = 1

@@ -1,9 +1,13 @@
 [gd_scene format=3 uid="uid://y3svn7o2e06g"]
 
 [ext_resource type="Script" uid="uid://cxh5gt46yr4wf" path="res://TitleScreenStuff/mainbgscript.gd" id="1_vl6ie"]
-[ext_resource type="Texture2D" uid="uid://bel1gebets3tk" path="res://assets/Titlescreen Assets/bgs/Title bg1.png" id="2_yma67"]
 [ext_resource type="Texture2D" uid="uid://boi0yof0xr6tt" path="res://assets/Titlescreen Assets/bgs/title bg3.png" id="3_pini8"]
+[ext_resource type="Texture2D" uid="uid://dl58j47rojhkw" path="res://assets/Titlescreen Assets/bgs/016 - sardines (16247587).jpg" id="4_5tu6p"]
 [ext_resource type="Texture2D" uid="uid://hgkf48y13tcm" path="res://assets/Titlescreen Assets/bgs/title bg 2.jpg" id="4_kbsca"]
+[ext_resource type="Texture2D" uid="uid://cb02f7qjk403a" path="res://assets/Titlescreen Assets/bgs/017 - Treamudomshabu (23463636).jpeg" id="5_0uirx"]
+[ext_resource type="Texture2D" uid="uid://ddoygs6kl3gcm" path="res://assets/Titlescreen Assets/bgs/021 - - Y u m i J i- (7656048).jpg" id="6_uks25"]
+[ext_resource type="Texture2D" uid="uid://b540wnw7xs1qh" path="res://assets/Titlescreen Assets/bgs/035 - kaitacular (23549012).png" id="7_2wb6c"]
+[ext_resource type="Texture2D" uid="uid://c3do2vha5cgtc" path="res://assets/Titlescreen Assets/bgs/050 - MythicalD (35002598).png" id="8_1ovpo"]
 
 [node name="imagebg" type="Control" unique_id=2086508373]
 layout_mode = 3
@@ -14,7 +18,7 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_vl6ie")
-bgs = Array[Texture2D]([ExtResource("2_yma67"), ExtResource("3_pini8"), ExtResource("4_kbsca")])
+bgs = Array[Texture2D]([ExtResource("3_pini8"), ExtResource("4_kbsca"), ExtResource("4_5tu6p"), ExtResource("5_0uirx"), ExtResource("6_uks25"), ExtResource("7_2wb6c"), ExtResource("8_1ovpo")])
 
 [node name="image" type="TextureRect" parent="." unique_id=369390527]
 layout_mode = 0

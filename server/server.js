@@ -7,7 +7,7 @@ const WebSocket = require("ws");
 
 const PORT = process.env.PORT || 3069;
 const INDEX = path.join(__dirname, "index");
-const INST = ["drums", "bass", "melody", "synth"];
+const INST = ["drums", "bass", "synth"];
 
 const mrooms = new Map();
 
@@ -81,6 +81,7 @@ function broadcastLobbyState(room) {
   broadcastTR(room, {
     type: "lobby",
     code: room.code,
+    song: room.song,
     players: pubPlayers,
   });
 }
@@ -109,6 +110,7 @@ wss.on("connection", (ws) => {
         const code = generateRCode();
         activeRoom = {
           code,
+          song: String(data.song || "creepy_nuts_daten"),
           players: new Map(),
           started: false,
         };
@@ -133,8 +135,8 @@ wss.on("connection", (ws) => {
         if (!room) {
           return sendJSON(ws, { type: "error", msg: "Room not found." });
         }
-        if (room.players.size >= 4) {
-          return sendJSON(ws, { type: "error", msg: "Room is full (max 4 players)." });
+        if (room.players.size >= 2) {
+          return sendJSON(ws, { type: "error", msg: "Room is full (max 2 players)." });
         }
 
         activeRoom = room;
@@ -149,6 +151,13 @@ wss.on("connection", (ws) => {
         });
 
         sendJSON(ws, { type: "joined", playerId: PID, code });
+        broadcastLobbyState(activeRoom);
+        break;
+      }
+
+      case "pick_song": {
+        if (!activeRoom || !data.song) return;
+        activeRoom.song = String(data.song).trim();
         broadcastLobbyState(activeRoom);
         break;
       }
@@ -181,7 +190,11 @@ wss.on("connection", (ws) => {
 
         if (allPlayersReady && !activeRoom.started) {
           activeRoom.started = true;
-          broadcastTR(activeRoom, { type: "start", startDelayMs: 3000 });
+          broadcastTR(activeRoom, {
+            type: "start",
+            song: activeRoom.song,
+            startDelayMs: 3000,
+          });
         }
         break;
       }

@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://3kerilna0bmx"]
+[gd_scene format=3 uid="uid://cu02o2aud2c2n"]
 
 [ext_resource type="Script" uid="uid://clw4s8ny34a7u" path="res://trackpicker stuff/trackcardscript.gd" id="1_a2cnl"]
 [ext_resource type="PackedScene" uid="uid://c6cbwjy6dbwvq" path="res://trackpicker stuff/finalcarddesign.tscn" id="2_j0fv0"]

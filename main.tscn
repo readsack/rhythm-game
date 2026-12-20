@@ -8,10 +8,18 @@
 [ext_resource type="Texture2D" uid="uid://ca76q4qgye1tv" path="res://assets/bg2.png" id="4_kek77"]
 [ext_resource type="Texture2D" uid="uid://hy8h2bkjuexm" path="res://assets/green_tile.png" id="5_5vw27"]
 [ext_resource type="AudioStream" uid="uid://delkta8kx8eya" path="res://musik/drums.ogg" id="5_kek77"]
+[ext_resource type="FontFile" uid="uid://c0i6rp1u6onfp" path="res://Pixel Square Bold10.ttf" id="5_ycdy4"]
 [ext_resource type="AudioStream" uid="uid://cmp0dgt0f7fgw" path="res://musik/melody.ogg" id="6_4c57u"]
 [ext_resource type="PackedScene" uid="uid://iyqbceei05xd" path="res://hit_notif_0.tscn" id="10_efxa6"]
 [ext_resource type="Script" uid="uid://5s2jauxu2mrd" path="res://spawn_notifs.gd" id="11_dg77c"]
 [ext_resource type="PackedScene" uid="uid://catcr1kkrpxpy" path="res://hit_notif_1.tscn" id="12_dg77c"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_ycdy4"]
+font = ExtResource("5_ycdy4")
+font_size = 32
+font_color = Color(1, 0.5693333, 0.24000001, 1)
+outline_size = 10
+outline_color = Color(0.72, 0.46704003, 0.2736, 1)
 
 [sub_resource type="AudioStreamSynchronized" id="AudioStreamSynchronized_0xm2m"]
 stream_count = 3
@@ -48,15 +56,27 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 560.00006
-offset_top = 0.99999994
 offset_right = -473.59998
-offset_bottom = -517.39996
+offset_bottom = -518.39996
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(5, 5)
 texture = ExtResource("4_kek77")
 expand_mode = 1
 stretch_mode = 1
+
+[node name="SCORE" type="Label" parent="CanvasLayer" unique_id=130377515]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -173.0
+offset_top = 18.0
+offset_right = -39.0
+offset_bottom = 48.0
+grow_horizontal = 2
+text = "SCORE:"
+label_settings = SubResource("LabelSettings_ycdy4")
+text_direction = 1
 
 [node name="Beat Pads 1" type="Node2D" parent="." unique_id=170008135]
 

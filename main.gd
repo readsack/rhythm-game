@@ -8,6 +8,8 @@ var CHART_PATH = "res://musik/megalovania_melody.json"
 @export var beat_prefab:PackedScene
 var active_notes = []
 
+var SCORE = 0
+
 func load_chart(paths: Array[String], side: int):
 	for path in paths:
 		var file = FileAccess.open(path, FileAccess.READ)
@@ -42,6 +44,7 @@ func get_song_position():
 
 
 func _ready() -> void:
+	SCORE = 0
 	load_chart(["res://musik/megalovania_melody.json"], 0)
 	load_chart(["res://musik/megalovania_drums.json", "res://musik/megalovania_bass.json"], 1)
 	player.play()
@@ -101,12 +104,15 @@ func hit_note(lane: int, side: int):
 		active_notes[closest_note].queue_free()
 		active_notes.remove_at(closest_note)
 		print("GOOD HIT! SIDE: ", side)
-		$NotifSpawner.spawn_notif(lane, side, 11 - (closest_difference*100))
+		var score:float = 11 - (closest_difference*100)
+		SCORE += int(score)
+		$NotifSpawner.spawn_notif(lane, side, score)
 	else:
 		print("MISS!")
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	$CanvasLayer/SCORE.text = "SCORE: " + str(SCORE)
 	var song_ms = get_song_position()
 	for i in active_notes.size():
 		if(i >= active_notes.size()):

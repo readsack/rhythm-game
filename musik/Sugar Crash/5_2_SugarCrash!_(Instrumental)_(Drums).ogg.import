@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://dkm7agumb2uqk"
+path="res://.godot/imported/5_2_SugarCrash!_(Instrumental)_(Drums).ogg-44761daeb24f421f9a8c0c96446b36db.oggvorbisstr"
+
+[deps]
+
+source_file="res://musik/Sugar Crash/5_2_SugarCrash!_(Instrumental)_(Drums).ogg"
+dest_files=["res://.godot/imported/5_2_SugarCrash!_(Instrumental)_(Drums).ogg-44761daeb24f421f9a8c0c96446b36db.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

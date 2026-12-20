@@ -7,7 +7,7 @@
 [ext_resource type="FontFile" uid="uid://xwo1euqr16gk" path="res://assets/TrackPicker Assets/Ticketing.ttf" id="5_ywq1k"]
 [ext_resource type="Script" uid="uid://3y5ss6j3cbqm" path="res://trackpicker stuff/trackauthor.gd" id="6_5ri20"]
 [ext_resource type="PackedScene" uid="uid://cn4y5cf4iebnp" path="res://trackpicker stuff/cards/rounded textures.tscn" id="7_a2cnl"]
-[ext_resource type="Texture2D" uid="uid://bl573a1qvaj2p" path="res://assets/TrackPicker Assets/track assets/creepy nuts legion.jpg" id="8_8ssxb"]
+[ext_resource type="Texture2D" uid="uid://bttlv48jhh2ls" path="res://assets/TrackPicker Assets/track assets/rickroll.jpg" id="8_8ssxb"]
 [ext_resource type="LabelSettings" uid="uid://ufnd807y5vd2" path="res://trackpicker stuff/track_difficulty_meduim_label_settings.tres" id="8_oljlu"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_s5lj4"]
@@ -57,7 +57,7 @@ custom_maximum_size = Vector2(201.685, -1)
 layout_mode = 2
 offset_transform_enabled = true
 offset_transform_position = Vector2(3.99, 0)
-text = "Bling Bang Bang Born"
+text = "RickRoll"
 label_settings = ExtResource("3_j1gyb")
 horizontal_alignment = 1
 clip_text = true
@@ -66,7 +66,7 @@ script = ExtResource("4_xl5fp")
 [node name="Label2" type="Label" parent="Track details/VBoxContainer" unique_id=2077361743]
 layout_mode = 2
 theme_override_font_sizes/font_size = 16
-text = "-Creepy Nuts"
+text = "-Rick Astley"
 label_settings = SubResource("LabelSettings_s5lj4")
 horizontal_alignment = 1
 clip_text = true

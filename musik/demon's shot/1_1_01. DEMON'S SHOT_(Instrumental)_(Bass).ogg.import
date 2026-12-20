@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://fpveuthovd4o"
+path="res://.godot/imported/1_1_01. DEMON'S SHOT_(Instrumental)_(Bass).ogg-0eef83015b649510f58cb9a01b1480f4.oggvorbisstr"
+
+[deps]
+
+source_file="res://musik/demon's shot/1_1_01. DEMON'S SHOT_(Instrumental)_(Bass).ogg"
+dest_files=["res://.godot/imported/1_1_01. DEMON'S SHOT_(Instrumental)_(Bass).ogg-0eef83015b649510f58cb9a01b1480f4.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

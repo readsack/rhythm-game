@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://2s7rwjjcpjcx"
+path="res://.godot/imported/3_1_Creepy Nuts - Daten_(Instrumental)_(Other).ogg-5e5c89529311f6366dfecbf93ba8ad9f.oggvorbisstr"
+
+[deps]
+
+source_file="res://musik/creepy nuts daten/3_1_Creepy Nuts - Daten_(Instrumental)_(Other).ogg"
+dest_files=["res://.godot/imported/3_1_Creepy Nuts - Daten_(Instrumental)_(Other).ogg-5e5c89529311f6366dfecbf93ba8ad9f.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

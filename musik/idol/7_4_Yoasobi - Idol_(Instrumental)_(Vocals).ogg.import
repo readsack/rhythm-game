@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://2y38hw3gk7bp"
+path="res://.godot/imported/7_4_Yoasobi - Idol_(Instrumental)_(Vocals).ogg-fbc45840b23908f520310000de475ee2.oggvorbisstr"
+
+[deps]
+
+source_file="res://musik/idol/7_4_Yoasobi - Idol_(Instrumental)_(Vocals).ogg"
+dest_files=["res://.godot/imported/7_4_Yoasobi - Idol_(Instrumental)_(Vocals).ogg-fbc45840b23908f520310000de475ee2.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

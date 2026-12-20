@@ -1,0 +1,141 @@
+[gd_scene format=3 uid="uid://dsgeb7ebqneal"]
+
+[ext_resource type="Script" uid="uid://bugo5htvqixka" path="res://win.gd" id="1_ygnmw"]
+[ext_resource type="Shader" uid="uid://5c8cf5sh7n8y" path="res://pausemenu.gdshader" id="2_ygnmw"]
+[ext_resource type="Texture2D" uid="uid://bc03gfurhwvl1" path="res://assets/TrackPicker Assets/Track picker main box.png" id="3_wql5b"]
+[ext_resource type="Texture2D" uid="uid://ejblnmuqjvp2" path="res://assets/Titlescreen Assets/Play button.png" id="4_246p2"]
+[ext_resource type="LabelSettings" uid="uid://cy650mcwu0vkn" path="res://trackpicker stuff/track_name_label_settings.tres" id="4_sjiwa"]
+[ext_resource type="Script" uid="uid://dawytu7pk1ji0" path="res://TitleScreenStuff/play_button.gd" id="5_b8sgm"]
+[ext_resource type="Script" uid="uid://m3pfgcbjs73r" path="res://trackpicker stuff/trackname.gd" id="5_jdtex"]
+[ext_resource type="AudioStream" uid="uid://dq31k0076p4lj" path="res://assets/Titlescreen Assets/Button Click.mp3" id="6_4gpxr"]
+[ext_resource type="AudioStream" uid="uid://byw4kiyiwysl3" path="res://assets/Titlescreen Assets/Button hover.mp3" id="7_o3khp"]
+[ext_resource type="Texture2D" uid="uid://cnrb1yokrfrcf" path="res://assets/Titlescreen Assets/quit button.png" id="9_hibxv"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ennqi"]
+shader = ExtResource("2_ygnmw")
+shader_parameter/blur = 2.0
+
+[node name="pausemenu" type="Control" unique_id=817220636]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_ygnmw")
+
+[node name="Control" type="Control" parent="." unique_id=1043277054]
+process_mode = 3
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=810074232]
+material = SubResource("ShaderMaterial_ennqi")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -56.0
+offset_top = -64.0
+offset_right = 131.0
+offset_bottom = 115.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="Control" unique_id=2079449190]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -175.0
+offset_top = -250.0
+offset_right = 175.0
+offset_bottom = 250.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("3_wql5b")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/TextureRect" unique_id=729583034]
+custom_maximum_size = Vector2(314.215, -1)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Control/TextureRect/VBoxContainer" unique_id=1387481260]
+layout_mode = 2
+label_settings = ExtResource("4_sjiwa")
+horizontal_alignment = 1
+
+[node name="Label3" type="Label" parent="Control/TextureRect/VBoxContainer" unique_id=1802144827]
+custom_minimum_size = Vector2(0, 22.205)
+custom_maximum_size = Vector2(-1, 14.71)
+layout_mode = 2
+label_settings = ExtResource("4_sjiwa")
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="Control/TextureRect/VBoxContainer" unique_id=461674998]
+layout_mode = 2
+text = "Track Finished!"
+label_settings = ExtResource("4_sjiwa")
+horizontal_alignment = 1
+script = ExtResource("5_jdtex")
+
+[node name="Label4" type="Label" parent="Control/TextureRect/VBoxContainer" unique_id=1851815871]
+layout_mode = 2
+text = "And your score is:"
+label_settings = ExtResource("4_sjiwa")
+horizontal_alignment = 1
+script = ExtResource("5_jdtex")
+
+[node name="Label5" type="Label" parent="Control/TextureRect/VBoxContainer" unique_id=1492140276]
+layout_mode = 2
+text = "5000"
+label_settings = ExtResource("4_sjiwa")
+horizontal_alignment = 1
+script = ExtResource("5_jdtex")
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Control/TextureRect/VBoxContainer" unique_id=2136645404]
+layout_mode = 2
+metadata/_edit_use_anchors_ = true
+
+[node name="Button" type="Button" parent="Control/TextureRect/VBoxContainer/HBoxContainer" unique_id=2084359080]
+custom_minimum_size = Vector2(139.595, 41.14)
+layout_mode = 2
+icon = ExtResource("4_246p2")
+flat = true
+icon_alignment = 2
+expand_icon = true
+script = ExtResource("5_b8sgm")
+
+[node name="HoverSound" type="AudioStreamPlayer" parent="Control/TextureRect/VBoxContainer/HBoxContainer/Button" unique_id=919625501]
+stream = ExtResource("7_o3khp")
+
+[node name="ClickSound" type="AudioStreamPlayer" parent="Control/TextureRect/VBoxContainer/HBoxContainer/Button" unique_id=484054347]
+stream = ExtResource("6_4gpxr")
+
+[node name="Button2" type="Button" parent="Control/TextureRect/VBoxContainer/HBoxContainer" unique_id=1422600855]
+custom_minimum_size = Vector2(153.87, 41.14)
+layout_mode = 2
+icon = ExtResource("9_hibxv")
+flat = true
+icon_alignment = 2
+expand_icon = true
+script = ExtResource("5_b8sgm")
+
+[node name="HoverSound" type="AudioStreamPlayer" parent="Control/TextureRect/VBoxContainer/HBoxContainer/Button2" unique_id=1905179973]
+stream = ExtResource("7_o3khp")
+
+[node name="ClickSound" type="AudioStreamPlayer" parent="Control/TextureRect/VBoxContainer/HBoxContainer/Button2" unique_id=1681111722]
+stream = ExtResource("6_4gpxr")
+
+[connection signal="pressed" from="Control/TextureRect/VBoxContainer/HBoxContainer/Button" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="Control/TextureRect/VBoxContainer/HBoxContainer/Button2" to="." method="_on_mainmenu_pressed"]

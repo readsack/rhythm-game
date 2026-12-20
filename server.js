@@ -217,7 +217,7 @@ was.on("connection"), (ws) => {
     activeRoom.players.delete(PID);
 
     if (activeRoom.players.size === 0) {
-      rooms.delete(activeRoom.code);
+      mrooms.delete(activeRoom.code);
     } else {
       broadcastLobbyState(activeRoom);
     }

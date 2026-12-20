@@ -1,9 +1,7 @@
 [gd_scene format=3 uid="uid://c8jtmen3imt7d"]
 
 [ext_resource type="Script" uid="uid://clw4s8ny34a7u" path="res://trackpicker stuff/trackcardscript.gd" id="1_phibb"]
-[ext_resource type="Texture2D" uid="uid://bc03gfurhwvl1" path="res://assets/TrackPicker Assets/Track picker main box.png" id="2_lxxci"]
-[ext_resource type="LabelSettings" uid="uid://cy650mcwu0vkn" path="res://trackpicker stuff/track_name_label_settings.tres" id="3_nngtk"]
-[ext_resource type="Script" uid="uid://m3pfgcbjs73r" path="res://trackpicker stuff/trackname.gd" id="4_h6wa7"]
+[ext_resource type="PackedScene" uid="uid://c6cbwjy6dbwvq" path="res://trackpicker stuff/finalcarddesign.tscn" id="2_7p8uv"]
 
 [node name="card" type="Control" unique_id=717186224]
 custom_minimum_size = Vector2(230, 390)
@@ -12,29 +10,6 @@ anchors_preset = 0
 size_flags_vertical = 4
 script = ExtResource("1_phibb")
 
-[node name="design" type="TextureRect" parent="." unique_id=1576410856]
-custom_minimum_size = Vector2(230, 390)
-propagate_maximum_size = true
-layout_mode = 1
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-offset_transform_position = Vector2(33.375, 0)
-mouse_filter = 2
-texture = ExtResource("2_lxxci")
-expand_mode = 1
-stretch_mode = 6
-
-[node name="Label" type="Label" parent="design" unique_id=341002866]
+[node name="design" parent="." unique_id=8691524 instance=ExtResource("2_7p8uv")]
 layout_mode = 0
-offset_left = 12.995
-offset_top = 46.56
-offset_right = 214.995
-offset_bottom = 79.56
-text = "Your cool song"
-label_settings = ExtResource("3_nngtk")
-horizontal_alignment = 1
-clip_text = true
-script = ExtResource("4_h6wa7")
+anchors_preset = 0

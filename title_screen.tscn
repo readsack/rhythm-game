@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://b16y6kba8pj08" path="res://TitleScreenStuff/play_button.tscn" id="1_ig5kc"]
 [ext_resource type="Texture2D" uid="uid://crlrbkesyro70" path="res://assets/Titlescreen Assets/options button.png" id="2_05l2w"]
 [ext_resource type="PackedScene" uid="uid://y3svn7o2e06g" path="res://TitleScreenStuff/Static bg.tscn" id="2_hafda"]
+[ext_resource type="Script" uid="uid://cfgkvn0xrrpmd" path="res://button press.gd" id="2_tpml5"]
 [ext_resource type="Texture2D" uid="uid://cnrb1yokrfrcf" path="res://assets/Titlescreen Assets/quit button.png" id="3_hafda"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_013yr"]
@@ -19,6 +20,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("1_05l2w")
+script = ExtResource("2_tpml5")
 
 [node name="imagebg" parent="." unique_id=2086508373 instance=ExtResource("2_hafda")]
 layout_mode = 1
@@ -160,3 +162,5 @@ offset_transform_enabled = true
 offset_transform_position = Vector2(0, -42.31)
 icon = ExtResource("3_hafda")
 expand_icon = true
+
+[connection signal="pressed" from="PanelContainer2/VBoxContainer/PlayButton4" to="." method="playpressed"]

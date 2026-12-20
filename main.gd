@@ -8,30 +8,30 @@ var CHART_PATH = "res://musik/megalovania_melody.json"
 @export var beat_prefab:PackedScene
 var active_notes = []
 
-func load_chart(path:String):
-	var file = FileAccess.open(path, FileAccess.READ)
+func load_chart(paths: Array[String], side: int):
+	for path in paths:
+		var file = FileAccess.open(path, FileAccess.READ)
 
-	if file == null:
-		push_error("Chart not found!")
-		return
+		if file == null:
+			push_error("Chart not found!")
+			return
 
-	var data = JSON.parse_string(file.get_as_text())
+		var data = JSON.parse_string(file.get_as_text())
 
-	if data == null:
-		push_error("Invalid chart JSON!")
-		return
+		if data == null:
+			push_error("Invalid chart JSON!")
+			return
 
-	chart_notes = data["notes"]
+		chart_notes = data["notes"]
 
-	# Create all notes.
-	for entry in chart_notes:
-		var note = beat_prefab.instantiate()
-		
-
-		note.hit_time = float(entry[0]) / 1000.0
-		note.lane = int(entry[1])
-		add_child(note)
-		active_notes.append(note)
+		# Create all notes.
+		for entry in chart_notes:
+			var note = beat_prefab.instantiate()
+			note.hit_time = float(entry[0]) / 1000.0
+			note.lane = int(entry[1])
+			note.side = side
+			add_child(note)
+			active_notes.append(note)
 
 
 
@@ -42,38 +42,53 @@ func get_song_position():
 
 
 func _ready() -> void:
-	load_chart("res://musik/megalovania_melody.json")
-	player.pitch_scale = 0.9
+	load_chart(["res://musik/megalovania_melody.json"], 0)
+	load_chart(["res://musik/megalovania_drums.json", "res://musik/megalovania_bass.json"], 1)
 	player.play()
 
 func _input(event):
-	if event is InputEventKey and event.pressed and not event.echo:
+	var side = 0
+	var lane = -1 
+	if(event.is_action_pressed("p1_1")):
+		lane = 0
+	elif event.is_action_pressed("p1_2"):
+		lane = 1
+	elif event.is_action_pressed("p1_3"):
+		lane = 2
+	elif event.is_action_pressed("p1_4"):
+		lane = 3
+		
+	if(lane != -1):
+		hit_note(lane, side)
+	
+	lane = -1
+	
+	if(event.is_action_pressed("p2_1")):
+		lane = 0
+		side = 1
+	elif event.is_action_pressed("p2_2"):
+		lane = 1
+		side = 1
+	elif event.is_action_pressed("p2_3"):
+		lane = 2
+		side = 1
+	elif event.is_action_pressed("p2_4"):
+		lane = 3
+		side = 1
+	
+	if(lane != -1):
+		hit_note(lane, side)
+	
 
-		var lane = -1
-
-		match event.keycode:
-			KEY_LEFT:
-				lane = 0
-			KEY_DOWN:
-				lane = 2
-			KEY_UP:
-				lane = 1
-			KEY_RIGHT:
-				lane = 3
-
-		if lane != -1:
-			hit_note(lane)
-
-
-func hit_note(lane: int):
+func hit_note(lane: int, side: int):
 	var song_time = get_song_position()
 
 	var closest_note = null
-	var closest_difference = 0.15
+	var closest_difference = 0.1
 
 	for i in active_notes.size():
 		var note = active_notes[i]
-		if note.lane != lane:
+		if note.lane != lane || note.side != side:
 			continue
 
 		var difference = abs(note.hit_time - song_time)
@@ -85,8 +100,8 @@ func hit_note(lane: int):
 	if closest_note != null:
 		active_notes[closest_note].queue_free()
 		active_notes.remove_at(closest_note)
-		
-		print("GOOD HIT!")
+		print("GOOD HIT! SIDE: ", side)
+		$NotifSpawner.spawn_notif(lane, side, 11 - (closest_difference*100))
 	else:
 		print("MISS!")
 
@@ -97,8 +112,8 @@ func _process(delta: float) -> void:
 		if(i >= active_notes.size()):
 				continue
 		var note = active_notes[i];
-		note.position.y = 600 - ((note.hit_time - song_ms) * 400)
-		if(song_ms > note.hit_time):
+		note.position.y = 550 - ((note.hit_time - song_ms) * 500)
+		if(song_ms > note.hit_time + 10):
 			active_notes.remove_at(i)
 			note.queue_free()
 		else:

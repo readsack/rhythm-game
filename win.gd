@@ -21,6 +21,6 @@ func _on_mainmenu_pressed() -> void:
 
 
 func show_win(final_score: int) -> void:
-	label5.text = str(final_score)
+	label5.text = str(get_tree().root.get_child(0).SCORE)
 	show()
 	get_tree().paused = true

@@ -101,7 +101,6 @@ layout_mode = 2
 text = "5000"
 label_settings = ExtResource("4_sjiwa")
 horizontal_alignment = 1
-script = ExtResource("5_jdtex")
 
 [node name="HBoxContainer" type="HBoxContainer" parent="Control/TextureRect/VBoxContainer" unique_id=2136645404]
 layout_mode = 2

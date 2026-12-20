@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://iyqbceei05xd" path="res://hit_notif_0.tscn" id="12_3yxmn"]
 [ext_resource type="PackedScene" uid="uid://catcr1kkrpxpy" path="res://hit_notif_1.tscn" id="13_iivgo"]
 [ext_resource type="PackedScene" uid="uid://bdso72lahubui" path="res://pausemenu.tscn" id="14_woytj"]
+[ext_resource type="PackedScene" uid="uid://dsgeb7ebqneal" path="res://winmenu.tscn" id="15_hvf0y"]
 
 [sub_resource type="AudioStreamSynchronized" id="AudioStreamSynchronized_ycdy4"]
 stream_count = 3
@@ -151,3 +152,6 @@ color1 = Color(0, 0.50999993, 0.9, 0.65882355)
 
 [node name="pausemenu" parent="CanvasLayer2" unique_id=817220636 instance=ExtResource("14_woytj")]
 process_mode = 3
+
+[node name="pausemenu2" parent="CanvasLayer2" unique_id=1544885940 instance=ExtResource("15_hvf0y")]
+visible = false

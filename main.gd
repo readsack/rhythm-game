@@ -55,6 +55,13 @@ func _ready() -> void:
 	SCORE = 0
 	load_chart(charts_p1, 0)
 	load_chart(charts_p2, 1)
+	var win_menu = get_node_or_null("CanvasLayer2/pausemenu2")
+	if win_menu == null:
+		win_menu = preload("res://winmenu.tscn").instantiate()
+		$CanvasLayer2.add_child(win_menu)
+		win_menu.name = "pausemenu2"
+	win_menu.hide()
+	player.finished.connect(_on_song_finished)
 	player.play()
 
 func _input(event):
@@ -133,3 +140,7 @@ func _process(delta: float) -> void:
 		else:
 			pass
 			#print(note.hit_time)
+
+
+func _on_song_finished() -> void:
+	$CanvasLayer2/pausemenu2.show_win(SCORE)

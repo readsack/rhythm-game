@@ -17,12 +17,16 @@ font_size = 12
 [node name="card" type="Control" unique_id=717186224]
 custom_minimum_size = Vector2(230, 390)
 layout_mode = 3
-anchors_preset = 0
+anchor_right = 0.19965278
+anchor_bottom = 0.6018519
+offset_bottom = -3.0517578e-05
+size_flags_horizontal = 4
 size_flags_vertical = 4
 script = ExtResource("1_a2cnl")
+metadata/_edit_use_anchors_ = true
 
 [node name="design" parent="." unique_id=8691524 instance=ExtResource("2_j0fv0")]
-layout_mode = 0
+layout_mode = 1
 anchors_preset = 0
 anchor_right = 0.0
 anchor_bottom = 0.0
@@ -30,6 +34,7 @@ offset_right = 230.0
 offset_bottom = 390.0
 grow_horizontal = 1
 grow_vertical = 1
+expand_mode = 4
 
 [node name="Track details" type="Control" parent="." unique_id=1560357505]
 anchors_preset = 0
@@ -37,6 +42,7 @@ offset_left = 11.285
 offset_top = 41.1
 offset_right = 219.35501
 offset_bottom = 359.22
+mouse_filter = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Track details" unique_id=790354549]
 layout_mode = 1

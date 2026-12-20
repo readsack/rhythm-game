@@ -21,7 +21,7 @@ func _ready() -> void:
 	resized.connect(zoomimg)
 	
 	
-func zoomimg() -> void:
+func zoomimg():
 	frame.size = size * bigness
 	frame.position = -(frame.size - size) / 2.0
 	

@@ -25,7 +25,7 @@ func _ready() -> void:
 	changesize()
 
 
-func changesize() -> void:
+func changesize():
 	if setting == null or size.x <= 0:
 		return
 

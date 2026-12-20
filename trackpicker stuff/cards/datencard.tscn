@@ -37,6 +37,7 @@ offset_left = 11.285
 offset_top = 41.1
 offset_right = 219.35501
 offset_bottom = 359.22
+mouse_filter = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="Track details" unique_id=790354549]
 layout_mode = 1
@@ -45,6 +46,7 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 2
 
 [node name="Label" type="Label" parent="Track details/VBoxContainer" unique_id=2038234388]
 custom_maximum_size = Vector2(201.685, -1)
@@ -68,6 +70,7 @@ script = ExtResource("6_5ri20")
 
 [node name="rounded texture" parent="Track details/VBoxContainer" unique_id=187919017 instance=ExtResource("7_a2cnl")]
 layout_mode = 2
+mouse_filter = 2
 texture = ExtResource("8_yin0a")
 
 [node name="Label4" type="Label" parent="Track details/VBoxContainer" unique_id=443757245]

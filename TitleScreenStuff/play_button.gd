@@ -17,18 +17,18 @@ func _ready() -> void:
 	resized.connect(pivot)
 	pivot()
 
-func pivot() -> void:
+func pivot():
 	pivot_offset = size / 2
 
-func enter() -> void:
+func enter():
 	hoversound.play()
 	zoom(Vector2.ONE * bigness)
 	
-func exit() -> void:
+func exit():
 	zoom(Vector2.ONE)
 	
 
-func click() -> void:
+func click():
 	clicksound.play()
 	await zoom(Vector2.ONE * lessbigness).finished
 	zoom(Vector2.ONE * bigness)

@@ -1,6 +1,6 @@
 [gd_resource type="Theme" format=3 uid="uid://b5qgqdi2drgdt"]
 
-[ext_resource type="FontFile" uid="uid://bi2u22luficmn" path="res://assets/Titlescreen Assets/PixelifySans-VariableFont_wght.ttf" id="1_dhrcu"]
+[ext_resource type="FontFile" uid="uid://cijff1xwkfi88" path="res://assets/Titlescreen Assets/born2bsporty-fs.otf" id="1_dhrcu"]
 
 [resource]
 default_font = ExtResource("1_dhrcu")

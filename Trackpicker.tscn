@@ -1,5 +1,8 @@
 [gd_scene format=3 uid="uid://c8o0a53nn4nbg"]
 
+[ext_resource type="PackedScene" uid="uid://c8jtmen3imt7d" path="res://trackpicker stuff/trackcard.tscn" id="1_5rsd7"]
+[ext_resource type="Script" uid="uid://dgqmcwshvgesc" path="res://trackpicker stuff/scroller.gd" id="1_pvgex"]
+
 [node name="Control" type="Control" unique_id=1188461580]
 layout_mode = 3
 anchors_preset = 15
@@ -8,14 +11,43 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Container" type="Container" parent="." unique_id=543995001]
-custom_minimum_size = Vector2(1371.975, 386.645)
+[node name="Tracks" type="ScrollContainer" parent="." unique_id=87910288]
+custom_minimum_size = Vector2(1179, 550)
 layout_mode = 1
 anchors_preset = 14
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_top = -162.0
-offset_bottom = 162.0
+offset_left = -13.459961
+offset_top = -195.0
+offset_right = 13.460083
+offset_bottom = 195.0
 grow_horizontal = 2
 grow_vertical = 2
+horizontal_scroll_mode = 3
+vertical_scroll_mode = 0
+scroll_horizontal_by_default = true
+script = ExtResource("1_pvgex")
+
+[node name="tracklist" type="HBoxContainer" parent="Tracks" unique_id=1816661553]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 17
+
+[node name="megalovania" parent="Tracks/tracklist" unique_id=717186224 instance=ExtResource("1_5rsd7")]
+layout_mode = 2
+
+[node name="megalovania2" parent="Tracks/tracklist" unique_id=939397807 instance=ExtResource("1_5rsd7")]
+layout_mode = 2
+
+[node name="megalovania3" parent="Tracks/tracklist" unique_id=1588832987 instance=ExtResource("1_5rsd7")]
+layout_mode = 2
+
+[node name="megalovania4" parent="Tracks/tracklist" unique_id=1803849950 instance=ExtResource("1_5rsd7")]
+layout_mode = 2
+
+[node name="megalovania5" parent="Tracks/tracklist" unique_id=337968341 instance=ExtResource("1_5rsd7")]
+layout_mode = 2
+
+[node name="megalovania6" parent="Tracks/tracklist" unique_id=408619558 instance=ExtResource("1_5rsd7")]
+layout_mode = 2

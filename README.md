@@ -3,13 +3,22 @@ Just a small rhythm game with local multiplayer made by readsack, dcmitul and ak
 
 ## Controls -
 ### Player one(left side) - 
-a - Left Arrow
-s - Up Arrow
-w - Down Arrow
-d - Right Arrow
+a - First Button
+
+s - Second Button
+
+w - Third Button
+
+d - Fourth Button
 
 ### Player two(right side) -
-The arrow keys
 
+Left Arrow - First Button
+
+Down Arrow - Second Button
+
+Up Arrow - Third Button
+
+Right Arrow - Fourth Button
 
 # Have fun!

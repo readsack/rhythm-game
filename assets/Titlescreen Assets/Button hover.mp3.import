@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://byw4kiyiwysl3"
+path="res://.godot/imported/Button hover.mp3-7473f2f993315b91d808f0058a6e33d8.mp3str"
+
+[deps]
+
+source_file="res://assets/Titlescreen Assets/Button hover.mp3"
+dest_files=["res://.godot/imported/Button hover.mp3-7473f2f993315b91d808f0058a6e33d8.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

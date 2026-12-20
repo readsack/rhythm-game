@@ -1,0 +1,7 @@
+[gd_resource type="LabelSettings" format=3 uid="uid://cy650mcwu0vkn"]
+
+[ext_resource type="FontFile" uid="uid://xwo1euqr16gk" path="res://assets/TrackPicker Assets/Ticketing.ttf" id="1_1ackb"]
+
+[resource]
+font = ExtResource("1_1ackb")
+font_size = 32

@@ -1,0 +1,7 @@
+[gd_resource type="Theme" format=3 uid="uid://b5qgqdi2drgdt"]
+
+[ext_resource type="FontFile" uid="uid://cijff1xwkfi88" path="res://assets/Titlescreen Assets/born2bsporty-fs.otf" id="1_dhrcu"]
+
+[resource]
+default_font = ExtResource("1_dhrcu")
+default_font_size = 0

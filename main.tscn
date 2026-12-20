@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://bpf2c4uup2ran"]
+
+[ext_resource type="Script" uid="uid://bw05ipplwsl4v" path="res://main.gd" id="1_7mycd"]
+[ext_resource type="Texture2D" uid="uid://iwcvomgo6jis" path="res://assets/orange_tile.png" id="1_ig7tw"]
+[ext_resource type="PackedScene" uid="uid://hpj3mno5ugnu" path="res://beat.tscn" id="3_7mycd"]
+[ext_resource type="Texture2D" uid="uid://bvg3qmovfhjh0" path="res://assets/bg.png" id="3_272bh"]
+[ext_resource type="AudioStream" uid="uid://cbkooevsusavg" path="res://musik/bass.ogg" id="4_5vw27"]
+[ext_resource type="AudioStream" uid="uid://delkta8kx8eya" path="res://musik/drums.ogg" id="5_kek77"]
+[ext_resource type="AudioStream" uid="uid://cmp0dgt0f7fgw" path="res://musik/melody.ogg" id="6_4c57u"]
+
+[sub_resource type="AudioStreamSynchronized" id="AudioStreamSynchronized_0xm2m"]
+stream_count = 3
+stream_0/stream = ExtResource("4_5vw27")
+stream_0/volume = 0.0
+stream_1/stream = ExtResource("5_kek77")
+stream_1/volume = 0.0
+stream_2/stream = ExtResource("6_4c57u")
+stream_2/volume = 0.0
+
+[node name="Node2D" type="Node2D" unique_id=1211988998]
+script = ExtResource("1_7mycd")
+beat_prefab = ExtResource("3_7mycd")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=292762088]
+layer = -1
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=205399625]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(5, 5)
+texture = ExtResource("3_272bh")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1524278700]
+position = Vector2(80, 600)
+scale = Vector2(3, 3)
+texture = ExtResource("1_ig7tw")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1800940342]
+position = Vector2(140, 600)
+scale = Vector2(3, 3)
+texture = ExtResource("1_ig7tw")
+
+[node name="Sprite2D3" type="Sprite2D" parent="." unique_id=1227398416]
+position = Vector2(200, 600)
+scale = Vector2(3, 3)
+texture = ExtResource("1_ig7tw")
+
+[node name="Sprite2D4" type="Sprite2D" parent="." unique_id=264354268]
+position = Vector2(260, 600)
+scale = Vector2(3, 3)
+texture = ExtResource("1_ig7tw")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1959688500]
+stream = SubResource("AudioStreamSynchronized_0xm2m")

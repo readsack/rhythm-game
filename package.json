@@ -1,0 +1,22 @@
+{
+  "name": "aki",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "dependencies": {
+    "ws": "^8.23.4"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/readsack/rhythm-game.git"
+  },
+  "bugs": {
+    "url": "https://github.com/readsack/rhythm-game/issues"
+  },
+  "homepage": "https://github.com/readsack/rhythm-game#readme"
+}

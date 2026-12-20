@@ -1,0 +1,159 @@
+[gd_scene format=3 uid="uid://c5fr3s85vy7l8"]
+
+[ext_resource type="Script" uid="uid://bw05ipplwsl4v" path="res://main.gd" id="1_nc07h"]
+[ext_resource type="AudioStream" uid="uid://b3uo1k8araksv" path="res://musik/rick astley rickroll/1_A01 Never Gonna Give You Up_(Vocals).ogg" id="2_w6yi7"]
+[ext_resource type="AudioStream" uid="uid://cx2lp1hin4xk" path="res://musik/rick astley rickroll/1_B01 Never Gonna Give You Up (Instrumental)_(Bass).ogg" id="3_dgwre"]
+[ext_resource type="AudioStream" uid="uid://c3yyt6moyoyin" path="res://musik/rick astley rickroll/1_B01 Never Gonna Give You Up (Instrumental)_(Drums).ogg" id="4_ufg5j"]
+[ext_resource type="AudioStream" uid="uid://ckt0vc2ave51f" path="res://musik/rick astley rickroll/1_B01 Never Gonna Give You Up (Instrumental)_(Other).ogg" id="5_gdgao"]
+[ext_resource type="PackedScene" uid="uid://hpj3mno5ugnu" path="res://beat.tscn" id="5_rm5wj"]
+[ext_resource type="Texture2D" uid="uid://bvg3qmovfhjh0" path="res://assets/bg.png" id="6_gdgao"]
+[ext_resource type="Texture2D" uid="uid://cecnn2tedd0co" path="res://assets/bg2.png" id="7_3rnws"]
+[ext_resource type="FontFile" uid="uid://c0i6rp1u6onfp" path="res://Pixel Square Bold10.ttf" id="8_mqydk"]
+[ext_resource type="Texture2D" uid="uid://iwcvomgo6jis" path="res://assets/orange_tile.png" id="9_ywy2p"]
+[ext_resource type="Texture2D" uid="uid://hy8h2bkjuexm" path="res://assets/green_tile.png" id="10_ocyyd"]
+[ext_resource type="AudioStream" uid="uid://cbkooevsusavg" path="res://musik/bass.ogg" id="11_ioab7"]
+[ext_resource type="AudioStream" uid="uid://delkta8kx8eya" path="res://musik/drums.ogg" id="12_w12mk"]
+[ext_resource type="AudioStream" uid="uid://cmp0dgt0f7fgw" path="res://musik/melody.ogg" id="13_lk80c"]
+[ext_resource type="Script" uid="uid://5s2jauxu2mrd" path="res://spawn_notifs.gd" id="14_6kq3n"]
+[ext_resource type="PackedScene" uid="uid://iyqbceei05xd" path="res://hit_notif_0.tscn" id="15_sbgpw"]
+[ext_resource type="PackedScene" uid="uid://catcr1kkrpxpy" path="res://hit_notif_1.tscn" id="16_s3top"]
+[ext_resource type="PackedScene" uid="uid://bdso72lahubui" path="res://pausemenu.tscn" id="17_rwsyo"]
+
+[sub_resource type="AudioStreamSynchronized" id="AudioStreamSynchronized_ycdy4"]
+stream_count = 4
+stream_0/stream = ExtResource("2_w6yi7")
+stream_0/volume = 0.0
+stream_1/stream = ExtResource("3_dgwre")
+stream_1/volume = 0.0
+stream_2/stream = ExtResource("4_ufg5j")
+stream_2/volume = 0.0
+stream_3/stream = ExtResource("5_gdgao")
+stream_3/volume = 0.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_ycdy4"]
+font = ExtResource("8_mqydk")
+font_size = 32
+font_color = Color(1, 0.5693333, 0.24000001, 1)
+outline_size = 10
+outline_color = Color(0.72, 0.46704003, 0.2736, 1)
+
+[sub_resource type="AudioStreamSynchronized" id="AudioStreamSynchronized_0xm2m"]
+stream_count = 3
+stream_0/stream = ExtResource("11_ioab7")
+stream_0/volume = 0.0
+stream_1/stream = ExtResource("12_w12mk")
+stream_1/volume = 0.0
+stream_2/stream = ExtResource("13_lk80c")
+stream_2/volume = 0.0
+
+[node name="Node2D" type="Node2D" unique_id=1211988998]
+script = ExtResource("1_nc07h")
+charts_p1 = Array[String](["res://musik/rick astley rickroll/rick_astley_never_gonna_give_you_up_synth.json"])
+charts_p2 = Array[String](["res://musik/rick astley rickroll/rick_astley_never_gonna_give_you_up_drums.json"])
+song = SubResource("AudioStreamSynchronized_ycdy4")
+beat_prefab = ExtResource("5_rm5wj")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=292762088]
+layer = -1
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=205399625]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1037.0
+offset_bottom = -518.39996
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(5, 5)
+texture = ExtResource("6_gdgao")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="TextureRect2" type="TextureRect" parent="CanvasLayer" unique_id=856384765]
+z_index = -1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 560.00006
+offset_right = -473.59998
+offset_bottom = -518.39996
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(5, 5)
+texture = ExtResource("7_3rnws")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="SCORE" type="Label" parent="CanvasLayer" unique_id=130377515]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.8420139
+offset_left = -528.0
+offset_top = 40.0
+offset_right = -394.0
+offset_bottom = 70.0
+grow_horizontal = 2
+text = "SCORE:"
+label_settings = SubResource("LabelSettings_ycdy4")
+vertical_alignment = 1
+text_direction = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Beat Pads 1" type="Node2D" parent="." unique_id=170008135]
+
+[node name="left" type="Sprite2D" parent="Beat Pads 1" unique_id=1524278700]
+position = Vector2(136, 550)
+scale = Vector2(5, 5)
+texture = ExtResource("9_ywy2p")
+
+[node name="down" type="Sprite2D" parent="Beat Pads 1" unique_id=1800940342]
+position = Vector2(236, 550)
+scale = Vector2(5, 5)
+texture = ExtResource("9_ywy2p")
+
+[node name="up" type="Sprite2D" parent="Beat Pads 1" unique_id=1227398416]
+position = Vector2(336, 550)
+scale = Vector2(5, 5)
+texture = ExtResource("9_ywy2p")
+
+[node name="right" type="Sprite2D" parent="Beat Pads 1" unique_id=264354268]
+position = Vector2(436, 550)
+scale = Vector2(5, 5)
+texture = ExtResource("9_ywy2p")
+
+[node name="Beat Pads 2" type="Node2D" parent="." unique_id=921411787]
+
+[node name="left" type="Sprite2D" parent="Beat Pads 2" unique_id=1388644385]
+position = Vector2(736, 550)
+scale = Vector2(5, 5)
+texture = ExtResource("10_ocyyd")
+
+[node name="down" type="Sprite2D" parent="Beat Pads 2" unique_id=1994417314]
+position = Vector2(836, 550)
+scale = Vector2(5, 5)
+texture = ExtResource("10_ocyyd")
+
+[node name="up" type="Sprite2D" parent="Beat Pads 2" unique_id=1893052152]
+position = Vector2(936, 550)
+scale = Vector2(5, 5)
+texture = ExtResource("10_ocyyd")
+
+[node name="right" type="Sprite2D" parent="Beat Pads 2" unique_id=675368989]
+position = Vector2(1036, 550)
+scale = Vector2(5, 5)
+texture = ExtResource("10_ocyyd")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1959688500]
+stream = SubResource("AudioStreamSynchronized_0xm2m")
+
+[node name="NotifSpawner" type="Node2D" parent="." unique_id=877569681]
+script = ExtResource("14_6kq3n")
+hit_notif_0 = ExtResource("15_sbgpw")
+hit_notif_1 = ExtResource("16_s3top")
+color0 = Color(1, 0.43333334, 0, 0.65882355)
+color1 = Color(0, 0.50999993, 0.9, 0.65882355)
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=82732137]
+
+[node name="pausemenu" parent="CanvasLayer2" unique_id=817220636 instance=ExtResource("17_rwsyo")]
+process_mode = 3

@@ -40,7 +40,9 @@ func exited():
 
 func click():
 	await resize_card(minsize * lesshoverscale).finished
-	resize_card(minsize * hoverscale)
+
+	await resize_card(minsize * hoverscale).finished
+
 	get_tree().change_scene_to_file(scene)
 
 func resize_card(target_size: Vector2) -> Tween:

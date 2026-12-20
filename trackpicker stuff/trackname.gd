@@ -1,7 +1,7 @@
 extends Label
 
 #Change whatever u want here
-var maxfont: int = 500
+var maxfont: int = 50
 var minfont: int = 10
 var clip := false
 #I doubt you would want to touch anything below this

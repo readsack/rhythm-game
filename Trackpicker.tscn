@@ -4,7 +4,10 @@
 [ext_resource type="Script" uid="uid://dgqmcwshvgesc" path="res://trackpicker stuff/scroller.gd" id="1_pvgex"]
 [ext_resource type="PackedScene" uid="uid://dxgggr3t7e0iy" path="res://trackpicker stuff/emptycarddesign.tscn" id="2_xhbgq"]
 [ext_resource type="PackedScene" uid="uid://cpis1oidfrqd6" path="res://trackpicker stuff/cards/magalovaniacard.tscn" id="4_p5r86"]
+[ext_resource type="PackedScene" uid="uid://fcs6etx85vfb" path="res://trackpicker stuff/cards/sugarcrash.tscn" id="6_1emni"]
+[ext_resource type="PackedScene" uid="uid://3kerilna0bmx" path="res://trackpicker stuff/cards/rickroll.tscn" id="7_61l8e"]
 [ext_resource type="PackedScene" uid="uid://cu02o2aud2c2n" path="res://trackpicker stuff/cards/buzzcard.tscn" id="7_eal87"]
+[ext_resource type="PackedScene" uid="uid://ctpsd5fcm1sn2" path="res://trackpicker stuff/cards/idol.tscn" id="8_opf1r"]
 
 [node name="Control" type="Control" unique_id=1188461580]
 layout_mode = 3
@@ -50,6 +53,15 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="card4" parent="Tracks/tracklist" unique_id=210005129 instance=ExtResource("7_eal87")]
+layout_mode = 2
+
+[node name="card5" parent="Tracks/tracklist" unique_id=850161790 instance=ExtResource("6_1emni")]
+layout_mode = 2
+
+[node name="card3" parent="Tracks/tracklist" unique_id=279747614 instance=ExtResource("7_61l8e")]
+layout_mode = 2
+
+[node name="card2" parent="Tracks/tracklist" unique_id=666326873 instance=ExtResource("8_opf1r")]
 layout_mode = 2
 
 [node name="design3" parent="Tracks/tracklist" unique_id=846594783 instance=ExtResource("2_xhbgq")]

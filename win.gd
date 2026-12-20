@@ -20,6 +20,7 @@ func _on_mainmenu_pressed() -> void:
 	get_tree().change_scene_to_file("res://title_screen.tscn")
 
 
-func _ready() -> void:
-	label5.text = get_tree().root.SCORE
+func show_win(final_score: int) -> void:
+	label5.text = str(final_score)
+	show()
 	get_tree().paused = true

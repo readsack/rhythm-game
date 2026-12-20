@@ -2,14 +2,19 @@ extends Node2D
 
 @onready var player = $AudioStreamPlayer2D
 # Called when the node enters the scene tree for the first time.
+@export var charts_p1: Array[String]
+@export var charts_p2: Array[String]
+
+@export var song: AudioStream 
+
+
 
 var chart_notes
 var CHART_PATH = "res://musik/megalovania_melody.json"
 @export var beat_prefab:PackedScene
 var active_notes = []
-
 var SCORE = 0
-
+var total_beats = 0
 func load_chart(paths: Array[String], side: int):
 	for path in paths:
 		var file = FileAccess.open(path, FileAccess.READ)
@@ -34,6 +39,8 @@ func load_chart(paths: Array[String], side: int):
 			note.side = side
 			add_child(note)
 			active_notes.append(note)
+			total_beats+=1
+		
 
 
 
@@ -44,9 +51,10 @@ func get_song_position():
 
 
 func _ready() -> void:
+	player.stream = song
 	SCORE = 0
-	load_chart(["res://musik/megalovania_melody.json"], 0)
-	load_chart(["res://musik/megalovania_drums.json", "res://musik/megalovania_bass.json"], 1)
+	load_chart(charts_p1, 0)
+	load_chart(charts_p2, 1)
 	player.play()
 
 func _input(event):

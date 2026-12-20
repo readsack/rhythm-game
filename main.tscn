@@ -14,6 +14,15 @@
 [ext_resource type="Script" uid="uid://5s2jauxu2mrd" path="res://spawn_notifs.gd" id="11_dg77c"]
 [ext_resource type="PackedScene" uid="uid://catcr1kkrpxpy" path="res://hit_notif_1.tscn" id="12_dg77c"]
 
+[sub_resource type="AudioStreamSynchronized" id="AudioStreamSynchronized_ycdy4"]
+stream_count = 3
+stream_0/stream = ExtResource("6_4c57u")
+stream_0/volume = 0.0
+stream_1/stream = ExtResource("5_kek77")
+stream_1/volume = 0.0
+stream_2/stream = ExtResource("4_5vw27")
+stream_2/volume = 0.0
+
 [sub_resource type="LabelSettings" id="LabelSettings_ycdy4"]
 font = ExtResource("5_ycdy4")
 font_size = 32
@@ -32,6 +41,9 @@ stream_2/volume = 0.0
 
 [node name="Node2D" type="Node2D" unique_id=1211988998]
 script = ExtResource("1_7mycd")
+charts_p1 = Array[String](["res://musik/megalovania_melody.json"])
+charts_p2 = Array[String](["res://musik/megalovania_drums.json", "res://musik/megalovania_bass.json"])
+song = SubResource("AudioStreamSynchronized_ycdy4")
 beat_prefab = ExtResource("3_7mycd")
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=292762088]
@@ -66,59 +78,61 @@ expand_mode = 1
 stretch_mode = 1
 
 [node name="SCORE" type="Label" parent="CanvasLayer" unique_id=130377515]
-anchors_preset = 5
+anchors_preset = -1
 anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -173.0
-offset_top = 18.0
-offset_right = -39.0
-offset_bottom = 48.0
+anchor_right = 0.8420139
+offset_left = -528.0
+offset_top = 40.0
+offset_right = -394.0
+offset_bottom = 70.0
 grow_horizontal = 2
 text = "SCORE:"
 label_settings = SubResource("LabelSettings_ycdy4")
+vertical_alignment = 1
 text_direction = 1
+metadata/_edit_use_anchors_ = true
 
 [node name="Beat Pads 1" type="Node2D" parent="." unique_id=170008135]
 
 [node name="left" type="Sprite2D" parent="Beat Pads 1" unique_id=1524278700]
-position = Vector2(100, 550)
+position = Vector2(136, 550)
 scale = Vector2(5, 5)
 texture = ExtResource("1_ig7tw")
 
 [node name="down" type="Sprite2D" parent="Beat Pads 1" unique_id=1800940342]
-position = Vector2(200, 550)
+position = Vector2(236, 550)
 scale = Vector2(5, 5)
 texture = ExtResource("1_ig7tw")
 
 [node name="up" type="Sprite2D" parent="Beat Pads 1" unique_id=1227398416]
-position = Vector2(300, 550)
+position = Vector2(336, 550)
 scale = Vector2(5, 5)
 texture = ExtResource("1_ig7tw")
 
 [node name="right" type="Sprite2D" parent="Beat Pads 1" unique_id=264354268]
-position = Vector2(400, 550)
+position = Vector2(436, 550)
 scale = Vector2(5, 5)
 texture = ExtResource("1_ig7tw")
 
 [node name="Beat Pads 2" type="Node2D" parent="." unique_id=921411787]
 
 [node name="left" type="Sprite2D" parent="Beat Pads 2" unique_id=1388644385]
-position = Vector2(750, 550)
+position = Vector2(736, 550)
 scale = Vector2(5, 5)
 texture = ExtResource("5_5vw27")
 
 [node name="down" type="Sprite2D" parent="Beat Pads 2" unique_id=1994417314]
-position = Vector2(850, 550)
+position = Vector2(836, 550)
 scale = Vector2(5, 5)
 texture = ExtResource("5_5vw27")
 
 [node name="up" type="Sprite2D" parent="Beat Pads 2" unique_id=1893052152]
-position = Vector2(950, 550)
+position = Vector2(936, 550)
 scale = Vector2(5, 5)
 texture = ExtResource("5_5vw27")
 
 [node name="right" type="Sprite2D" parent="Beat Pads 2" unique_id=675368989]
-position = Vector2(1050, 550)
+position = Vector2(1036, 550)
 scale = Vector2(5, 5)
 texture = ExtResource("5_5vw27")
 

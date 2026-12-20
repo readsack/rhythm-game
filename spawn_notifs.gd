@@ -8,7 +8,7 @@ extends Node2D
 
 func spawn_notif(lane:int, side:int, score:int):
 	var pos = Node2D.new()
-	pos.global_position.x = 100 + lane * 100 + side * 650
+	pos.global_position.x = 136 + lane * 100 + side * 600
 	pos.global_position.y = 480
 	var hit
 	if(side == 0):

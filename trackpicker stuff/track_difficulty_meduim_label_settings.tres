@@ -1,0 +1,8 @@
+[gd_resource type="LabelSettings" format=3 uid="uid://ufnd807y5vd2"]
+
+[ext_resource type="FontFile" uid="uid://xwo1euqr16gk" path="res://assets/TrackPicker Assets/Ticketing.ttf" id="1_owqgv"]
+
+[resource]
+font = ExtResource("1_owqgv")
+font_size = 33
+font_color = Color(1, 1, 0.42745098, 1)

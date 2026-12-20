@@ -1,8 +1,6 @@
 [gd_scene format=3 uid="uid://c6cbwjy6dbwvq"]
 
 [ext_resource type="Texture2D" uid="uid://bc03gfurhwvl1" path="res://assets/TrackPicker Assets/Track picker main box.png" id="1_oi2da"]
-[ext_resource type="LabelSettings" uid="uid://cy650mcwu0vkn" path="res://trackpicker stuff/track_name_label_settings.tres" id="2_gmedc"]
-[ext_resource type="Script" uid="uid://m3pfgcbjs73r" path="res://trackpicker stuff/trackname.gd" id="3_a0i3s"]
 
 [node name="design" type="TextureRect" unique_id=8691524]
 custom_minimum_size = Vector2(230, 390)
@@ -16,15 +14,3 @@ offset_transform_position = Vector2(33.375, 0)
 mouse_filter = 2
 texture = ExtResource("1_oi2da")
 stretch_mode = 6
-
-[node name="Label" type="Label" parent="." unique_id=1405168766]
-layout_mode = 0
-offset_left = 12.995
-offset_top = 46.56
-offset_right = 214.995
-offset_bottom = 79.56
-text = "Your cool song"
-label_settings = ExtResource("2_gmedc")
-horizontal_alignment = 1
-clip_text = true
-script = ExtResource("3_a0i3s")

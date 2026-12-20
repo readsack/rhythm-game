@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ca76q4qgye1tv"
-path="res://.godot/imported/bg2.png-7e0fd5896bf6fbd065fac06948d48d0e.ctex"
+uid="uid://c1hhqpsqds07e"
+path="res://.godot/imported/creepy nuts ensemble play.jpg-d75daa94ad766bf1cf337afd3203f06b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/bg2.png"
-dest_files=["res://.godot/imported/bg2.png-7e0fd5896bf6fbd065fac06948d48d0e.ctex"]
+source_file="res://assets/TrackPicker Assets/track assets/creepy nuts ensemble play.jpg"
+dest_files=["res://.godot/imported/creepy nuts ensemble play.jpg-d75daa94ad766bf1cf337afd3203f06b.ctex"]
 
 [params]
 

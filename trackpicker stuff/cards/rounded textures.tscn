@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://cn4y5cf4iebnp"]
+
+[ext_resource type="Shader" uid="uid://dkmb2inu38igp" path="res://trackpicker stuff/cards/rounded textures.gdshader" id="1_hy8b5"]
+[ext_resource type="Texture2D" uid="uid://daqvdfr7sbd33" path="res://assets/TrackPicker Assets/track assets/300px-MEGALOVANIA.png" id="1_oe3o4"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_gt3pg"]
+shader = ExtResource("1_hy8b5")
+shader_parameter/radius = 87.590004160525
+shader_parameter/curvature = 3.6630000789925
+
+[node name="TextureRect" type="TextureRect" unique_id=187919017]
+material = SubResource("ShaderMaterial_gt3pg")
+custom_minimum_size = Vector2(192.5, 194.13)
+size_flags_horizontal = 4
+size_flags_vertical = 4
+texture = ExtResource("1_oe3o4")
+expand_mode = 1
+stretch_mode = 4

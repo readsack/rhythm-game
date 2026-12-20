@@ -5,8 +5,21 @@
 [ext_resource type="PackedScene" uid="uid://hpj3mno5ugnu" path="res://beat.tscn" id="3_7mycd"]
 [ext_resource type="Texture2D" uid="uid://bvg3qmovfhjh0" path="res://assets/bg.png" id="3_272bh"]
 [ext_resource type="AudioStream" uid="uid://cbkooevsusavg" path="res://musik/bass.ogg" id="4_5vw27"]
+[ext_resource type="Texture2D" uid="uid://ca76q4qgye1tv" path="res://assets/bg2.png" id="4_kek77"]
+[ext_resource type="Texture2D" uid="uid://hy8h2bkjuexm" path="res://assets/green_tile.png" id="5_5vw27"]
 [ext_resource type="AudioStream" uid="uid://delkta8kx8eya" path="res://musik/drums.ogg" id="5_kek77"]
+[ext_resource type="FontFile" uid="uid://c0i6rp1u6onfp" path="res://Pixel Square Bold10.ttf" id="5_ycdy4"]
 [ext_resource type="AudioStream" uid="uid://cmp0dgt0f7fgw" path="res://musik/melody.ogg" id="6_4c57u"]
+[ext_resource type="PackedScene" uid="uid://iyqbceei05xd" path="res://hit_notif_0.tscn" id="10_efxa6"]
+[ext_resource type="Script" uid="uid://5s2jauxu2mrd" path="res://spawn_notifs.gd" id="11_dg77c"]
+[ext_resource type="PackedScene" uid="uid://catcr1kkrpxpy" path="res://hit_notif_1.tscn" id="12_dg77c"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_ycdy4"]
+font = ExtResource("5_ycdy4")
+font_size = 32
+font_color = Color(1, 0.5693333, 0.24000001, 1)
+outline_size = 10
+outline_color = Color(0.72, 0.46704003, 0.2736, 1)
 
 [sub_resource type="AudioStreamSynchronized" id="AudioStreamSynchronized_0xm2m"]
 stream_count = 3
@@ -28,6 +41,8 @@ layer = -1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_right = -1037.0
+offset_bottom = -518.39996
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(5, 5)
@@ -35,25 +50,84 @@ texture = ExtResource("3_272bh")
 expand_mode = 1
 stretch_mode = 1
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1524278700]
-position = Vector2(80, 600)
-scale = Vector2(3, 3)
+[node name="TextureRect2" type="TextureRect" parent="CanvasLayer" unique_id=856384765]
+z_index = -1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 560.00006
+offset_right = -473.59998
+offset_bottom = -518.39996
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(5, 5)
+texture = ExtResource("4_kek77")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="SCORE" type="Label" parent="CanvasLayer" unique_id=130377515]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -173.0
+offset_top = 18.0
+offset_right = -39.0
+offset_bottom = 48.0
+grow_horizontal = 2
+text = "SCORE:"
+label_settings = SubResource("LabelSettings_ycdy4")
+text_direction = 1
+
+[node name="Beat Pads 1" type="Node2D" parent="." unique_id=170008135]
+
+[node name="left" type="Sprite2D" parent="Beat Pads 1" unique_id=1524278700]
+position = Vector2(100, 550)
+scale = Vector2(5, 5)
 texture = ExtResource("1_ig7tw")
 
-[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=1800940342]
-position = Vector2(140, 600)
-scale = Vector2(3, 3)
+[node name="down" type="Sprite2D" parent="Beat Pads 1" unique_id=1800940342]
+position = Vector2(200, 550)
+scale = Vector2(5, 5)
 texture = ExtResource("1_ig7tw")
 
-[node name="Sprite2D3" type="Sprite2D" parent="." unique_id=1227398416]
-position = Vector2(200, 600)
-scale = Vector2(3, 3)
+[node name="up" type="Sprite2D" parent="Beat Pads 1" unique_id=1227398416]
+position = Vector2(300, 550)
+scale = Vector2(5, 5)
 texture = ExtResource("1_ig7tw")
 
-[node name="Sprite2D4" type="Sprite2D" parent="." unique_id=264354268]
-position = Vector2(260, 600)
-scale = Vector2(3, 3)
+[node name="right" type="Sprite2D" parent="Beat Pads 1" unique_id=264354268]
+position = Vector2(400, 550)
+scale = Vector2(5, 5)
 texture = ExtResource("1_ig7tw")
+
+[node name="Beat Pads 2" type="Node2D" parent="." unique_id=921411787]
+
+[node name="left" type="Sprite2D" parent="Beat Pads 2" unique_id=1388644385]
+position = Vector2(750, 550)
+scale = Vector2(5, 5)
+texture = ExtResource("5_5vw27")
+
+[node name="down" type="Sprite2D" parent="Beat Pads 2" unique_id=1994417314]
+position = Vector2(850, 550)
+scale = Vector2(5, 5)
+texture = ExtResource("5_5vw27")
+
+[node name="up" type="Sprite2D" parent="Beat Pads 2" unique_id=1893052152]
+position = Vector2(950, 550)
+scale = Vector2(5, 5)
+texture = ExtResource("5_5vw27")
+
+[node name="right" type="Sprite2D" parent="Beat Pads 2" unique_id=675368989]
+position = Vector2(1050, 550)
+scale = Vector2(5, 5)
+texture = ExtResource("5_5vw27")
 
 [node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1959688500]
 stream = SubResource("AudioStreamSynchronized_0xm2m")
+
+[node name="NotifSpawner" type="Node2D" parent="." unique_id=877569681]
+script = ExtResource("11_dg77c")
+hit_notif_0 = ExtResource("10_efxa6")
+hit_notif_1 = ExtResource("12_dg77c")
+color0 = Color(1, 0.43333334, 0, 0.65882355)
+color1 = Color(0, 0.50999993, 0.9, 0.65882355)

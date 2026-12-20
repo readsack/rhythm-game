@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://cx2lp1hin4xk"
+path="res://.godot/imported/1_B01 Never Gonna Give You Up (Instrumental)_(Bass).ogg-831a6f0f02d7f7ce733bfa5896a489c6.oggvorbisstr"
+
+[deps]
+
+source_file="res://musik/rick astley rickroll/1_B01 Never Gonna Give You Up (Instrumental)_(Bass).ogg"
+dest_files=["res://.godot/imported/1_B01 Never Gonna Give You Up (Instrumental)_(Bass).ogg-831a6f0f02d7f7ce733bfa5896a489c6.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

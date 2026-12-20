@@ -6,7 +6,7 @@ extends Control
 var hoverscale: float = 1.3
 var lesshoverscale: float = 1.15
 var hoverspeed: float = 0.2
-
+@export var scene:String
 
 #dont chaneg stuff below
 
@@ -41,6 +41,7 @@ func exited():
 func click():
 	await resize_card(minsize * lesshoverscale).finished
 	resize_card(minsize * hoverscale)
+	get_tree().change_scene_to_file(scene)
 
 func resize_card(target_size: Vector2) -> Tween:
 	if tween:

@@ -4,12 +4,7 @@
 [ext_resource type="Script" uid="uid://dgqmcwshvgesc" path="res://trackpicker stuff/scroller.gd" id="1_pvgex"]
 [ext_resource type="PackedScene" uid="uid://dxgggr3t7e0iy" path="res://trackpicker stuff/emptycarddesign.tscn" id="2_xhbgq"]
 [ext_resource type="PackedScene" uid="uid://cpis1oidfrqd6" path="res://trackpicker stuff/cards/magalovaniacard.tscn" id="4_p5r86"]
-[ext_resource type="PackedScene" uid="uid://3kerilna0bmx" path="res://trackpicker stuff/cards/blingbangcard.tscn" id="5_opf1r"]
-[ext_resource type="PackedScene" uid="uid://fcs6etx85vfb" path="res://trackpicker stuff/cards/bluecard.tscn" id="6_yhywj"]
 [ext_resource type="PackedScene" uid="uid://cu02o2aud2c2n" path="res://trackpicker stuff/cards/buzzcard.tscn" id="7_eal87"]
-[ext_resource type="PackedScene" uid="uid://dsfsu44oe5sl" path="res://trackpicker stuff/cards/datencard.tscn" id="8_h68rv"]
-[ext_resource type="PackedScene" uid="uid://ctpsd5fcm1sn2" path="res://trackpicker stuff/cards/demoncard.tscn" id="9_hgeis"]
-[ext_resource type="PackedScene" uid="uid://d3gdx6kvvhqvc" path="res://trackpicker stuff/cards/yofukashinoutacard.tscn" id="10_r3lxm"]
 
 [node name="Control" type="Control" unique_id=1188461580]
 layout_mode = 3
@@ -29,10 +24,10 @@ anchors_preset = 14
 anchor_top = 0.5
 anchor_right = 1.0
 anchor_bottom = 0.5
-offset_left = -13.459961
-offset_top = -195.0
-offset_right = 13.460083
-offset_bottom = 195.0
+offset_left = -13.499939
+offset_top = -275.0
+offset_right = 1127.0
+offset_bottom = 275.0
 grow_horizontal = 2
 grow_vertical = 2
 horizontal_scroll_mode = 3
@@ -53,24 +48,11 @@ layout_mode = 2
 
 [node name="card" parent="Tracks/tracklist" unique_id=717186224 instance=ExtResource("4_p5r86")]
 layout_mode = 2
-
-[node name="card2" parent="Tracks/tracklist" unique_id=1845672152 instance=ExtResource("5_opf1r")]
-layout_mode = 2
-
-[node name="card3" parent="Tracks/tracklist" unique_id=1129559645 instance=ExtResource("6_yhywj")]
-layout_mode = 2
+scene = "res://levels/megalovania.tscn"
 
 [node name="card4" parent="Tracks/tracklist" unique_id=210005129 instance=ExtResource("7_eal87")]
 layout_mode = 2
-
-[node name="card5" parent="Tracks/tracklist" unique_id=1939343075 instance=ExtResource("8_h68rv")]
-layout_mode = 2
-
-[node name="card6" parent="Tracks/tracklist" unique_id=1219001981 instance=ExtResource("9_hgeis")]
-layout_mode = 2
-
-[node name="card7" parent="Tracks/tracklist" unique_id=1925650805 instance=ExtResource("10_r3lxm")]
-layout_mode = 2
+scene = "res://levels/buzz.tscn"
 
 [node name="design3" parent="Tracks/tracklist" unique_id=846594783 instance=ExtResource("2_xhbgq")]
 layout_mode = 2

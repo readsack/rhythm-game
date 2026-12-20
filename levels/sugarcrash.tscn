@@ -1,0 +1,159 @@
+[gd_scene format=3 uid="uid://dmyxl6cdntlpn"]
+
+[ext_resource type="Script" uid="uid://bw05ipplwsl4v" path="res://main.gd" id="1_eupaj"]
+[ext_resource type="AudioStream" uid="uid://cghblbs3hua10" path="res://musik/Sugar Crash/2_SugarCrash!_(Vocals).ogg" id="2_6fnpr"]
+[ext_resource type="AudioStream" uid="uid://hocpneagufuu" path="res://musik/Sugar Crash/5_2_SugarCrash!_(Instrumental)_(Bass).ogg" id="3_pyyfv"]
+[ext_resource type="AudioStream" uid="uid://dkm7agumb2uqk" path="res://musik/Sugar Crash/5_2_SugarCrash!_(Instrumental)_(Drums).ogg" id="4_qxxlm"]
+[ext_resource type="AudioStream" uid="uid://drx31326aa3k8" path="res://musik/Sugar Crash/5_2_SugarCrash!_(Instrumental)_(Other).ogg" id="5_2iiqt"]
+[ext_resource type="PackedScene" uid="uid://hpj3mno5ugnu" path="res://beat.tscn" id="5_56m6i"]
+[ext_resource type="Texture2D" uid="uid://bvg3qmovfhjh0" path="res://assets/bg.png" id="6_2iiqt"]
+[ext_resource type="Texture2D" uid="uid://cecnn2tedd0co" path="res://assets/bg2.png" id="7_tmc63"]
+[ext_resource type="FontFile" uid="uid://c0i6rp1u6onfp" path="res://Pixel Square Bold10.ttf" id="8_iuql1"]
+[ext_resource type="Texture2D" uid="uid://iwcvomgo6jis" path="res://assets/orange_tile.png" id="9_oeinj"]
+[ext_resource type="Texture2D" uid="uid://hy8h2bkjuexm" path="res://assets/green_tile.png" id="10_r8d7t"]
+[ext_resource type="AudioStream" uid="uid://cbkooevsusavg" path="res://musik/bass.ogg" id="11_hrl1m"]
+[ext_resource type="AudioStream" uid="uid://delkta8kx8eya" path="res://musik/drums.ogg" id="12_0ublx"]
+[ext_resource type="AudioStream" uid="uid://cmp0dgt0f7fgw" path="res://musik/melody.ogg" id="13_pdsje"]
+[ext_resource type="Script" uid="uid://5s2jauxu2mrd" path="res://spawn_notifs.gd" id="14_v0kw3"]
+[ext_resource type="PackedScene" uid="uid://iyqbceei05xd" path="res://hit_notif_0.tscn" id="15_ig4is"]
+[ext_resource type="PackedScene" uid="uid://catcr1kkrpxpy" path="res://hit_notif_1.tscn" id="16_67qw5"]
+[ext_resource type="PackedScene" uid="uid://bdso72lahubui" path="res://pausemenu.tscn" id="17_ep6tk"]
+
+[sub_resource type="AudioStreamSynchronized" id="AudioStreamSynchronized_ycdy4"]
+stream_count = 4
+stream_0/stream = ExtResource("2_6fnpr")
+stream_0/volume = 0.0
+stream_1/stream = ExtResource("3_pyyfv")
+stream_1/volume = 0.0
+stream_2/stream = ExtResource("4_qxxlm")
+stream_2/volume = 0.0
+stream_3/stream = ExtResource("5_2iiqt")
+stream_3/volume = 0.0
+
+[sub_resource type="LabelSettings" id="LabelSettings_ycdy4"]
+font = ExtResource("8_iuql1")
+font_size = 32
+font_color = Color(1, 0.5693333, 0.24000001, 1)
+outline_size = 10
+outline_color = Color(0.72, 0.46704003, 0.2736, 1)
+
+[sub_resource type="AudioStreamSynchronized" id="AudioStreamSynchronized_0xm2m"]
+stream_count = 3
+stream_0/stream = ExtResource("11_hrl1m")
+stream_0/volume = 0.0
+stream_1/stream = ExtResource("12_0ublx")
+stream_1/volume = 0.0
+stream_2/stream = ExtResource("13_pdsje")
+stream_2/volume = 0.0
+
+[node name="Node2D" type="Node2D" unique_id=1211988998]
+script = ExtResource("1_eupaj")
+charts_p1 = Array[String](["res://musik/Sugar Crash/sugar_crash_synth.json"])
+charts_p2 = Array[String](["res://musik/Sugar Crash/sugar_crash_drums.json"])
+song = SubResource("AudioStreamSynchronized_ycdy4")
+beat_prefab = ExtResource("5_56m6i")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=292762088]
+layer = -1
+
+[node name="TextureRect" type="TextureRect" parent="CanvasLayer" unique_id=205399625]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -1037.0
+offset_bottom = -518.39996
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(5, 5)
+texture = ExtResource("6_2iiqt")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="TextureRect2" type="TextureRect" parent="CanvasLayer" unique_id=856384765]
+z_index = -1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 560.00006
+offset_right = -473.59998
+offset_bottom = -518.39996
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(5, 5)
+texture = ExtResource("7_tmc63")
+expand_mode = 1
+stretch_mode = 1
+
+[node name="SCORE" type="Label" parent="CanvasLayer" unique_id=130377515]
+anchors_preset = -1
+anchor_left = 0.5
+anchor_right = 0.8420139
+offset_left = -528.0
+offset_top = 40.0
+offset_right = -394.0
+offset_bottom = 70.0
+grow_horizontal = 2
+text = "SCORE:"
+label_settings = SubResource("LabelSettings_ycdy4")
+vertical_alignment = 1
+text_direction = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Beat Pads 1" type="Node2D" parent="." unique_id=170008135]
+
+[node name="left" type="Sprite2D" parent="Beat Pads 1" unique_id=1524278700]
+position = Vector2(136, 550)
+scale = Vector2(5, 5)
+texture = ExtResource("9_oeinj")
+
+[node name="down" type="Sprite2D" parent="Beat Pads 1" unique_id=1800940342]
+position = Vector2(236, 550)
+scale = Vector2(5, 5)
+texture = ExtResource("9_oeinj")
+
+[node name="up" type="Sprite2D" parent="Beat Pads 1" unique_id=1227398416]
+position = Vector2(336, 550)
+scale = Vector2(5, 5)
+texture = ExtResource("9_oeinj")
+
+[node name="right" type="Sprite2D" parent="Beat Pads 1" unique_id=264354268]
+position = Vector2(436, 550)
+scale = Vector2(5, 5)
+texture = ExtResource("9_oeinj")
+
+[node name="Beat Pads 2" type="Node2D" parent="." unique_id=921411787]
+
+[node name="left" type="Sprite2D" parent="Beat Pads 2" unique_id=1388644385]
+position = Vector2(736, 550)
+scale = Vector2(5, 5)
+texture = ExtResource("10_r8d7t")
+
+[node name="down" type="Sprite2D" parent="Beat Pads 2" unique_id=1994417314]
+position = Vector2(836, 550)
+scale = Vector2(5, 5)
+texture = ExtResource("10_r8d7t")
+
+[node name="up" type="Sprite2D" parent="Beat Pads 2" unique_id=1893052152]
+position = Vector2(936, 550)
+scale = Vector2(5, 5)
+texture = ExtResource("10_r8d7t")
+
+[node name="right" type="Sprite2D" parent="Beat Pads 2" unique_id=675368989]
+position = Vector2(1036, 550)
+scale = Vector2(5, 5)
+texture = ExtResource("10_r8d7t")
+
+[node name="AudioStreamPlayer2D" type="AudioStreamPlayer2D" parent="." unique_id=1959688500]
+stream = SubResource("AudioStreamSynchronized_0xm2m")
+
+[node name="NotifSpawner" type="Node2D" parent="." unique_id=877569681]
+script = ExtResource("14_v0kw3")
+hit_notif_0 = ExtResource("15_ig4is")
+hit_notif_1 = ExtResource("16_67qw5")
+color0 = Color(1, 0.43333334, 0, 0.65882355)
+color1 = Color(0, 0.50999993, 0.9, 0.65882355)
+
+[node name="CanvasLayer2" type="CanvasLayer" parent="." unique_id=82732137]
+
+[node name="pausemenu" parent="CanvasLayer2" unique_id=817220636 instance=ExtResource("17_ep6tk")]
+process_mode = 3

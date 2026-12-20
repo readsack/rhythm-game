@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://b3uo1k8araksv"
+path="res://.godot/imported/1_A01 Never Gonna Give You Up_(Vocals).ogg-3974b13f32c4e70509a7ceca607e99e3.oggvorbisstr"
+
+[deps]
+
+source_file="res://musik/rick astley rickroll/1_A01 Never Gonna Give You Up_(Vocals).ogg"
+dest_files=["res://.godot/imported/1_A01 Never Gonna Give You Up_(Vocals).ogg-3974b13f32c4e70509a7ceca607e99e3.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

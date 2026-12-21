@@ -1,6 +1,7 @@
 # Jam Together
 Just a small rhythm game with local multiplayer made by readsack, dcmitul and aki in under 35 hours.
 
+RAHHHHHHHHHHH ONLINE MULTIPLAYER KINDA WORKS HECK YEAH 
 ## Controls -
 ### Player one(left side) - 
 a - First Button

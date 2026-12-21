@@ -1,0 +1,66 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://lobby.gd" id="1"]
+
+[node name="Lobby" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1")
+
+[node name="V" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 40.0
+offset_top = 40.0
+offset_right = 440.0
+offset_bottom = 640.0
+
+[node name="Status" type="Label" parent="V"]
+unique_name_in_owner = true
+layout_mode = 2
+[node name="Code" type="Label" parent="V"]
+unique_name_in_owner = true
+layout_mode = 2
+[node name="Players" type="Label" parent="V"]
+unique_name_in_owner = true
+layout_mode = 2
+[node name="Err" type="Label" parent="V"]
+unique_name_in_owner = true
+layout_mode = 2
+[node name="CodeInput" type="LineEdit" parent="V"]
+unique_name_in_owner = true
+layout_mode = 2
+placeholder_text = "room code"
+custom_minimum_size = Vector2(300, 0)
+[node name="SongPick" type="OptionButton" parent="V"]
+unique_name_in_owner = true
+layout_mode = 2
+[node name="Create" type="Button" parent="V"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Create room"
+[node name="Join" type="Button" parent="V"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Join room"
+[node name="Drums" type="Button" parent="V"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Drums"
+[node name="Bass" type="Button" parent="V"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Bass"
+[node name="Synth" type="Button" parent="V"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Synth"
+[node name="Ready" type="Button" parent="V"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Ready"
+[node name="Back" type="Button" parent="V"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Back"

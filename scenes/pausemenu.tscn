@@ -1,0 +1,131 @@
+[gd_scene format=3 uid="uid://bdso72lahubui"]
+
+[ext_resource type="Script" uid="uid://d2sa2akar06w2" path="res://code/pausemenu.gd" id="1_bywfp"]
+[ext_resource type="Texture2D" uid="uid://bc03gfurhwvl1" path="res://assets/TrackPicker Assets/Track picker main box.png" id="1_qu36y"]
+[ext_resource type="Texture2D" uid="uid://ejblnmuqjvp2" path="res://assets/Titlescreen Assets/Play button.png" id="2_v7fcu"]
+[ext_resource type="Script" uid="uid://dawytu7pk1ji0" path="res://misc that i dk yet/TitleScreenStuff/play_button.gd" id="3_ifua1"]
+[ext_resource type="Texture2D" uid="uid://crlrbkesyro70" path="res://assets/Titlescreen Assets/options button.png" id="4_bywfp"]
+[ext_resource type="AudioStream" uid="uid://dq31k0076p4lj" path="res://assets/Titlescreen Assets/Button Click.mp3" id="4_ifua1"]
+[ext_resource type="AudioStream" uid="uid://byw4kiyiwysl3" path="res://assets/Titlescreen Assets/Button hover.mp3" id="5_bywfp"]
+[ext_resource type="Texture2D" uid="uid://cnrb1yokrfrcf" path="res://assets/Titlescreen Assets/quit button.png" id="5_ennqi"]
+[ext_resource type="Shader" uid="uid://5c8cf5sh7n8y" path="res://misc that i dk yet/pausemenu.gdshader" id="9_ennqi"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ennqi"]
+shader = ExtResource("9_ennqi")
+shader_parameter/blur = 2.0
+
+[node name="pausemenu" type="Control" unique_id=817220636]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Control" type="Control" parent="." unique_id=1043277054]
+process_mode = 3
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_bywfp")
+
+[node name="ColorRect" type="ColorRect" parent="Control" unique_id=810074232]
+material = SubResource("ShaderMaterial_ennqi")
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -56.0
+offset_top = -64.0
+offset_right = 131.0
+offset_bottom = 115.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="TextureRect" type="TextureRect" parent="Control" unique_id=2079449190]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -175.0
+offset_top = -250.0
+offset_right = 175.0
+offset_bottom = 250.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("1_qu36y")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Control/TextureRect" unique_id=378581698]
+custom_maximum_size = Vector2(308.5, -1)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -175.0
+offset_top = -20.0
+offset_right = 175.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 1
+
+[node name="Button" type="Button" parent="Control/TextureRect/VBoxContainer" unique_id=1413847257]
+custom_minimum_size = Vector2(241.745, 122)
+layout_mode = 2
+size_flags_horizontal = 4
+icon = ExtResource("2_v7fcu")
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("3_ifua1")
+
+[node name="ClickSound" type="AudioStreamPlayer" parent="Control/TextureRect/VBoxContainer/Button" unique_id=1894856775]
+stream = ExtResource("4_ifua1")
+
+[node name="HoverSound" type="AudioStreamPlayer" parent="Control/TextureRect/VBoxContainer/Button" unique_id=1327967243]
+stream = ExtResource("5_bywfp")
+
+[node name="Button2" type="Button" parent="Control/TextureRect/VBoxContainer" unique_id=1309951703]
+custom_minimum_size = Vector2(241.745, 122)
+custom_maximum_size = Vector2(272, 122)
+layout_mode = 2
+size_flags_horizontal = 4
+icon = ExtResource("4_bywfp")
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("3_ifua1")
+
+[node name="ClickSound" type="AudioStreamPlayer" parent="Control/TextureRect/VBoxContainer/Button2" unique_id=109247953]
+stream = ExtResource("4_ifua1")
+
+[node name="HoverSound" type="AudioStreamPlayer" parent="Control/TextureRect/VBoxContainer/Button2" unique_id=185466065]
+stream = ExtResource("5_bywfp")
+
+[node name="Button3" type="Button" parent="Control/TextureRect/VBoxContainer" unique_id=2089207014]
+custom_minimum_size = Vector2(241.745, 122)
+custom_maximum_size = Vector2(272, 122)
+layout_mode = 2
+size_flags_horizontal = 4
+icon = ExtResource("5_ennqi")
+flat = true
+icon_alignment = 1
+expand_icon = true
+script = ExtResource("3_ifua1")
+
+[node name="ClickSound" type="AudioStreamPlayer" parent="Control/TextureRect/VBoxContainer/Button3" unique_id=1439181097]
+stream = ExtResource("4_ifua1")
+
+[node name="HoverSound" type="AudioStreamPlayer" parent="Control/TextureRect/VBoxContainer/Button3" unique_id=435583338]
+stream = ExtResource("5_bywfp")
+
+[connection signal="pressed" from="Control/TextureRect/VBoxContainer/Button" to="Control" method="_on_resume_pressed"]
+[connection signal="pressed" from="Control/TextureRect/VBoxContainer/Button2" to="Control" method="_on_restart_pressed"]
+[connection signal="pressed" from="Control/TextureRect/VBoxContainer/Button3" to="Control" method="_on_mainmenu_pressed"]

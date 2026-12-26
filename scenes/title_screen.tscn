@@ -1,0 +1,126 @@
+[gd_scene format=3 uid="uid://c3vaq8s1l3gab"]
+
+[ext_resource type="Theme" uid="uid://b5qgqdi2drgdt" path="res://misc that i dk yet/TitleScreenStuff/titletheme.tres" id="1_05l2w"]
+[ext_resource type="PackedScene" uid="uid://b16y6kba8pj08" path="res://misc that i dk yet/TitleScreenStuff/play_button.tscn" id="1_ig5kc"]
+[ext_resource type="Texture2D" uid="uid://crlrbkesyro70" path="res://assets/Titlescreen Assets/options button.png" id="2_05l2w"]
+[ext_resource type="PackedScene" uid="uid://y3svn7o2e06g" path="res://misc that i dk yet/TitleScreenStuff/Static bg.tscn" id="2_hafda"]
+[ext_resource type="Script" uid="uid://cfgkvn0xrrpmd" path="res://code/button press.gd" id="2_tpml5"]
+[ext_resource type="Texture2D" uid="uid://cnrb1yokrfrcf" path="res://assets/Titlescreen Assets/quit button.png" id="3_hafda"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_013yr"]
+
+[sub_resource type="Theme" id="Theme_hafda"]
+PanelContainer/styles/panel = SubResource("StyleBoxEmpty_013yr")
+
+[node name="TitleScreen" type="Control" unique_id=1599942774]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_05l2w")
+script = ExtResource("2_tpml5")
+
+[node name="imagebg" parent="." unique_id=2086508373 instance=ExtResource("2_hafda")]
+layout_mode = 1
+
+[node name="PanelContainer" type="PanelContainer" parent="." unique_id=1292534482]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -676.0
+offset_top = -150.603
+offset_right = 0.00012207031
+offset_bottom = 197.24194
+grow_horizontal = 0
+grow_vertical = 2
+theme = SubResource("Theme_hafda")
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="PanelContainer" unique_id=414499726]
+custom_minimum_size = Vector2(379.28, 0)
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+
+[node name="Title" type="RichTextLabel" parent="PanelContainer/VBoxContainer2" unique_id=1046349379]
+custom_minimum_size = Vector2(675.14, 294.545)
+clip_contents = false
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 4
+offset_transform_enabled = true
+offset_transform_position = Vector2(-26.335, 0)
+theme_override_colors/default_color = Color(0.9639521, 0.92307496, 0.92722476, 1)
+theme_override_colors/font_outline_color = Color(0.38931367, 0.37725374, 0.46272165, 1)
+theme_override_constants/line_separation = 11
+theme_override_constants/outline_size = 16
+text = "Jam Together"
+fit_content = true
+horizontal_alignment = 2
+resize_font_to_fit = true
+maximum_font_size = 3233
+
+[node name="PanelContainer2" type="PanelContainer" parent="." unique_id=2098224381]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 42.76
+offset_top = -201.0
+offset_right = 330.23505
+offset_bottom = 201.0
+grow_vertical = 2
+theme = SubResource("Theme_hafda")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PanelContainer2" unique_id=2005980343]
+custom_maximum_size = Vector2(287.475, -1)
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 4
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, 41.925)
+
+[node name="PlayButton" parent="PanelContainer2/VBoxContainer" unique_id=110487172 instance=ExtResource("1_ig5kc")]
+custom_minimum_size = Vector2(297.085, 41.02)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -42.31)
+icon = null
+expand_icon = true
+
+[node name="PlayButton5" parent="PanelContainer2/VBoxContainer" unique_id=1770940911 instance=ExtResource("1_ig5kc")]
+custom_minimum_size = Vector2(297.085, 85.855)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -42.31)
+icon = null
+expand_icon = true
+
+[node name="PlayButton4" parent="PanelContainer2/VBoxContainer" unique_id=1205234913 instance=ExtResource("1_ig5kc")]
+custom_minimum_size = Vector2(297.085, 85.855)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -42.31)
+expand_icon = true
+
+[node name="PlayButton2" parent="PanelContainer2/VBoxContainer" unique_id=1431627268 instance=ExtResource("1_ig5kc")]
+custom_minimum_size = Vector2(385.49, 85.855)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -42.31)
+icon = ExtResource("2_05l2w")
+expand_icon = true
+
+[node name="PlayButton3" parent="PanelContainer2/VBoxContainer" unique_id=1942993049 instance=ExtResource("1_ig5kc")]
+custom_minimum_size = Vector2(381.62, 85.855)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(0, -42.31)
+icon = ExtResource("3_hafda")
+expand_icon = true
+
+[connection signal="pressed" from="PanelContainer2/VBoxContainer/PlayButton4" to="." method="playpressed"]

@@ -13,11 +13,11 @@ config_version=5
 config/name="Rhythm Game"
 run/main_scene="uid://c3vaq8s1l3gab"
 config/features=PackedStringArray("4.8", "GL Compatibility")
-config/icon="res://icon.svg"
+config/icon="res://misc that i dk yet/icon.svg"
 
 [autoload]
 
-Net="*res://nwmgr.gd"
+Net="*res://code/nwmgr.gd"
 NetworkManager="*uid://c1bw7vyt5ldmp"
 
 [display]
@@ -27,7 +27,7 @@ window/stretch/aspect="keep_height"
 
 [editor_plugins]
 
-enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg")
+enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg", "res://addons/spaces_uploads/plugin.cfg")
 
 [gui]
 

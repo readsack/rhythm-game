@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://bsd5kcjk5v0w8"]
+
+[ext_resource type="Script" uid="uid://dv82c6cxfq821" path="res://code/countdown.gd" id="1_ep8tu"]
+[ext_resource type="FontFile" uid="uid://c0i6rp1u6onfp" path="res://assets/Pixel Square Bold10.ttf" id="2_scgq4"]
+
+[node name="countdown" type="Control" unique_id=997378309]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_ep8tu")
+
+[node name="Label" type="Label" parent="." unique_id=1311015907]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("2_scgq4")
+theme_override_font_sizes/font_size = 50
+horizontal_alignment = 1
+vertical_alignment = 1

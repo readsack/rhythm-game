@@ -1,0 +1,7 @@
+[gd_resource type="Theme" format=3 uid="uid://b5qgqdi2drgdt"]
+
+[ext_resource type="FontFile" uid="uid://c0i6rp1u6onfp" path="res://assets/Pixel Square Bold10.ttf" id="1_dhrcu"]
+
+[resource]
+default_font = ExtResource("1_dhrcu")
+default_font_size = 0

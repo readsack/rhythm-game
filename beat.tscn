@@ -1,9 +1,0 @@
-[gd_scene format=3 uid="uid://hpj3mno5ugnu"]
-
-[ext_resource type="Texture2D" uid="uid://bv1t486sgvprf" path="res://assets/beat.png" id="1_pj6v0"]
-[ext_resource type="Script" uid="uid://rvyaxtknkjyc" path="res://beat.gd" id="2_h7gas"]
-
-[node name="Beat" type="Sprite2D" unique_id=88124516]
-scale = Vector2(5, 5)
-texture = ExtResource("1_pj6v0")
-script = ExtResource("2_h7gas")

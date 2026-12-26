@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://y3svn7o2e06g"]
+
+[ext_resource type="Script" uid="uid://cxh5gt46yr4wf" path="res://misc that i dk yet/TitleScreenStuff/mainbgscript.gd" id="1_vl6ie"]
+[ext_resource type="Texture2D" uid="uid://cecnn2tedd0co" path="res://assets/bg2.png" id="2_60ox5"]
+
+[node name="imagebg" type="Control" unique_id=2086508373]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("1_vl6ie")
+bgs = Array[Texture2D]([ExtResource("2_60ox5")])
+
+[node name="image" type="TextureRect" parent="." unique_id=369390527]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+scale = Vector2(5, 5)
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 1

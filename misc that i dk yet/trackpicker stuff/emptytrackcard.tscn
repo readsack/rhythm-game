@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://do8f88cryevo4"]
+
+[ext_resource type="Script" uid="uid://clw4s8ny34a7u" path="res://misc that i dk yet/trackpicker stuff/trackcardscript.gd" id="1_7aav1"]
+[ext_resource type="PackedScene" uid="uid://dxgggr3t7e0iy" path="res://misc that i dk yet/trackpicker stuff/emptycarddesign.tscn" id="2_7aav1"]
+
+[node name="card" type="Control" unique_id=717186224]
+custom_minimum_size = Vector2(230, 390)
+layout_mode = 3
+anchors_preset = 0
+size_flags_vertical = 4
+script = ExtResource("1_7aav1")
+
+[node name="design" parent="." unique_id=8691524 instance=ExtResource("2_7aav1")]
+layout_mode = 0
+anchors_preset = 0

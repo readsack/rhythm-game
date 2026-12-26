@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://cpis1oidfrqd6"]
+
+[ext_resource type="Script" uid="uid://clw4s8ny34a7u" path="res://misc that i dk yet/trackpicker stuff/trackcardscript.gd" id="1_a2cnl"]
+[ext_resource type="PackedScene" uid="uid://c6cbwjy6dbwvq" path="res://misc that i dk yet/trackpicker stuff/finalcarddesign.tscn" id="2_j0fv0"]
+[ext_resource type="LabelSettings" uid="uid://cy650mcwu0vkn" path="res://misc that i dk yet/trackpicker stuff/track_name_label_settings.tres" id="3_j1gyb"]
+[ext_resource type="Script" uid="uid://m3pfgcbjs73r" path="res://misc that i dk yet/trackpicker stuff/trackname.gd" id="4_xl5fp"]
+[ext_resource type="FontFile" uid="uid://xwo1euqr16gk" path="res://assets/TrackPicker Assets/Ticketing.ttf" id="5_ywq1k"]
+[ext_resource type="Script" uid="uid://3y5ss6j3cbqm" path="res://misc that i dk yet/trackpicker stuff/trackauthor.gd" id="6_5ri20"]
+[ext_resource type="PackedScene" uid="uid://cn4y5cf4iebnp" path="res://misc that i dk yet/trackpicker stuff/cards/rounded textures.tscn" id="7_a2cnl"]
+[ext_resource type="LabelSettings" uid="uid://ufnd807y5vd2" path="res://misc that i dk yet/trackpicker stuff/track_difficulty_meduim_label_settings.tres" id="8_oljlu"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_s5lj4"]
+font = ExtResource("5_ywq1k")
+font_size = 12
+
+[node name="card" type="Control" unique_id=717186224]
+custom_minimum_size = Vector2(230, 390)
+layout_mode = 3
+anchors_preset = 0
+size_flags_vertical = 4
+script = ExtResource("1_a2cnl")
+
+[node name="design" parent="." unique_id=8691524 instance=ExtResource("2_j0fv0")]
+layout_mode = 0
+anchors_preset = 0
+anchor_right = 0.0
+anchor_bottom = 0.0
+offset_right = 230.0
+offset_bottom = 390.0
+grow_horizontal = 1
+grow_vertical = 1
+
+[node name="Track details" type="Control" parent="." unique_id=1560357505]
+anchors_preset = 0
+offset_left = 11.285
+offset_top = 41.1
+offset_right = 219.35501
+offset_bottom = 359.22
+mouse_filter = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Track details" unique_id=790354549]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="Track details/VBoxContainer" unique_id=2038234388]
+custom_maximum_size = Vector2(201.685, -1)
+layout_mode = 2
+offset_transform_enabled = true
+offset_transform_position = Vector2(3.99, 0)
+text = "Megalovania"
+label_settings = ExtResource("3_j1gyb")
+horizontal_alignment = 1
+clip_text = true
+script = ExtResource("4_xl5fp")
+
+[node name="Label2" type="Label" parent="Track details/VBoxContainer" unique_id=2077361743]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "-From Undertale"
+label_settings = SubResource("LabelSettings_s5lj4")
+horizontal_alignment = 1
+clip_text = true
+script = ExtResource("6_5ri20")
+
+[node name="rounded texture" parent="Track details/VBoxContainer" unique_id=187919017 instance=ExtResource("7_a2cnl")]
+layout_mode = 2
+
+[node name="Label4" type="Label" parent="Track details/VBoxContainer" unique_id=443757245]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Difficulty:"
+label_settings = SubResource("LabelSettings_s5lj4")
+horizontal_alignment = 1
+clip_text = true
+script = ExtResource("6_5ri20")
+
+[node name="Label5" type="Label" parent="Track details/VBoxContainer" unique_id=429173614]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "Medium"
+label_settings = ExtResource("8_oljlu")
+horizontal_alignment = 1
+clip_text = true
+script = ExtResource("6_5ri20")

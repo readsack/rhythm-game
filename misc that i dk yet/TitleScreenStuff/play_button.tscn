@@ -1,0 +1,22 @@
+[gd_scene format=3 uid="uid://b16y6kba8pj08"]
+
+[ext_resource type="Texture2D" uid="uid://ejblnmuqjvp2" path="res://assets/Titlescreen Assets/Play button.png" id="1_yumuk"]
+[ext_resource type="Script" uid="uid://dawytu7pk1ji0" path="res://misc that i dk yet/TitleScreenStuff/play_button.gd" id="2_wmfcp"]
+[ext_resource type="AudioStream" uid="uid://byw4kiyiwysl3" path="res://assets/Titlescreen Assets/Button hover.mp3" id="3_h7la3"]
+[ext_resource type="AudioStream" uid="uid://dq31k0076p4lj" path="res://assets/Titlescreen Assets/Button Click.mp3" id="4_2515c"]
+
+[node name="PlayButton" type="Button" unique_id=1266843774]
+custom_minimum_size = Vector2(381.62, 0)
+offset_right = 60.0
+offset_bottom = 23.0
+scale = Vector2(41.17, 41.17)
+icon = ExtResource("1_yumuk")
+flat = true
+icon_alignment = 1
+script = ExtResource("2_wmfcp")
+
+[node name="HoverSound" type="AudioStreamPlayer" parent="." unique_id=399053047]
+stream = ExtResource("3_h7la3")
+
+[node name="ClickSound" type="AudioStreamPlayer" parent="." unique_id=858161812]
+stream = ExtResource("4_2515c")

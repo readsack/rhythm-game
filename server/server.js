@@ -110,6 +110,7 @@ function fixInstruments(room) {
 
 // let the people know
 function broadcastLobbyState(room) {
+  // debug console.log("[srv] room", room.code, room.song, [...room.players.values()].map((p) => p.instrument + ":" + p.ready));
   const pubPlayers = Array.from(room.players.values()).map((player) => ({
     id: player.id,
     instrument: player.instrument,
@@ -134,6 +135,7 @@ wss.on("connection", (ws) => {
   ws.on("error", () => {});
 
   ws.on("message", (rawMessage) => {
+    // debug console.log("[srv]", PID, "->", String(rawMessage));
     let data;
     try {
       data = JSON.parse(rawMessage);

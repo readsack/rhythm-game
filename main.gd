@@ -7,23 +7,25 @@ extends Node2D
 @export var song: AudioStream
 @export var beat_prefab: PackedScene
 
+# what belongs to what (fyi sans song calls synth "melody" for some reason)
 const INST_KEYS := {
 	"drums": ["drums"],
 	"bass": ["bass"],
 	"synth": ["synth", "melody"],
 }
 
-var active_notes = []
-var ghost_notes = []
-var SCORE = 0
+
+var active_notes = [] # u hit these
+var ghost_notes = [] # you DONT hit these (just for show. for now, that is)
+var SCORE = 0 
 var opp_score = 0
 var total_beats = 0
-var online := false
+var online := false # ts becomes true if u joined frm a lobby
 var finished := false
-var started := false
+var started := false # also becomes true if you actually.. yk.. start
 var win_menu: Control
 
-
+# actually makes the notes (also, p.s: each entry should be [time (ms), lane, 0 (the zero only for now, it represents hold notes and im too lazy to make them right now)])
 func spawn_chart(paths, side: int, into: Array) -> void:
 	for path in paths:
 		var file = FileAccess.open(path, FileAccess.READ)
@@ -45,7 +47,7 @@ func spawn_chart(paths, side: int, into: Array) -> void:
 			into.append(note)
 			total_beats += 1
 
-
+# seperates charts for each instrument
 func paths_for(inst: String) -> Array:
 	var out := []
 	var all := []
@@ -61,7 +63,7 @@ func paths_for(inst: String) -> Array:
 				break
 	return out
 
-
+# sync
 func get_song_position():
 	return (player.get_playback_position() + AudioServer.get_time_since_last_mix())
 
@@ -75,6 +77,8 @@ func _ready() -> void:
 	SCORE = 0
 	online = Net.rcode != ""
 
+# IF YOU'RE ONLINE YOU'RE USING THE CHART ON THE LEFT. THE LEFT.
+
 	if online:
 		spawn_chart(paths_for(Net.my_instrument()), 0, active_notes)
 		var opp := Net.opp_instrument()
@@ -84,7 +88,7 @@ func _ready() -> void:
 		var wait := (Net.start_at_msec - Time.get_ticks_msec()) / 1000.0
 		if wait > 0.0:
 			await get_tree().create_timer(wait).timeout
-	else:
+	else: # -- this just normal local 2player
 		spawn_chart(charts_p1, 0, active_notes)
 		spawn_chart(charts_p2, 1, active_notes)
 
@@ -94,7 +98,7 @@ func _ready() -> void:
 	player.play()
 	started = true
 
-
+# "bye"
 func _exit_tree() -> void:
 	if online and Net.noterec.is_connected(_on_peer_note):
 		Net.noterec.disconnect(_on_peer_note)
@@ -138,7 +142,7 @@ func hit_note(lane: int, side: int):
 		if online:
 			Net.notes(lane, false, SCORE)
 
-
+# p2p updates
 func _on_peer_note(_pid, _inst, lane, hit, score):
 	opp_score = score
 	if not hit:
@@ -184,6 +188,7 @@ func _process(_delta: float) -> void:
 			ghost_notes.remove_at(i)
 			g.queue_free()
 
+# pls dont change this if you dont know what ur doing or else you'll be stuck in limbo
 	if not finished and started:
 		var cleared = t > 1.0 and active_notes.is_empty() and ghost_notes.is_empty()
 		if cleared or not player.playing:

@@ -1,5 +1,7 @@
+# networking!
 extends Node
 
+# signals
 signal joined_room(PID: String, code: String)
 signal lobby_updated(code: String, song: String, players: Array)
 signal gamestart(song: String, delay: float)
@@ -15,17 +17,19 @@ var players = []
 var avail = ["drums", "bass", "synth"]
 var connected = false
 
+# start time
 var start_at_msec := 0
 var final_score := 0
 var opp_final_score := 0
 
 
 func _ready() -> void:
-	#keep polling while the tree is paused (win/pause menu)
+	#keep doing stuff 
 	process_mode = Node.PROCESS_MODE_ALWAYS
 	expl.heartbeat_interval = 20.0
 
 
+# actual render backend connection
 func sconnect(target = url) -> void:
 	var st = expl.get_ready_state()
 	if st == WebSocketPeer.STATE_OPEN or st == WebSocketPeer.STATE_CONNECTING:
@@ -34,6 +38,7 @@ func sconnect(target = url) -> void:
 	expl.connect_to_url(url)
 
 
+# disappear sesame room
 func leave() -> void:
 	expl.close()
 	connected = false
@@ -42,6 +47,7 @@ func leave() -> void:
 	players = []
 
 
+# checks for new messages every frame
 func _process(_delta: float) -> void:
 	var st = expl.get_ready_state()
 	if st == WebSocketPeer.STATE_CLOSED:
@@ -62,6 +68,7 @@ func _process(_delta: float) -> void:
 		connected = false
 
 
+# dict -> json -> server. everything below just uses this
 func sendpkg(payload: Dictionary) -> void:
 	if expl.get_ready_state() == WebSocketPeer.STATE_OPEN:
 		expl.send_text(JSON.stringify(payload))
@@ -93,6 +100,7 @@ func notes(lane: int, hit: bool, score: int) -> void:
 	})
 
 
+# find players from list
 func my_instrument() -> String:
 	for p in players:
 		if p.get("id", "") == PID:
@@ -106,6 +114,7 @@ func opp_instrument() -> String:
 	return ""
 
 
+# server to signal translation layer 
 func msghandle(msg: Dictionary) -> void:
 	match msg.get("type", ""):
 		"error":

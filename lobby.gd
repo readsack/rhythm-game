@@ -1,3 +1,4 @@
+# more hella unfinished shi
 extends Control
 
 const SONGS := {
@@ -16,10 +17,11 @@ const SONGS := {
 @onready var song_pick: OptionButton = %SongPick
 
 var song_keys: Array = []
+var retry := 0.0
 
 
 func _ready() -> void:
-	for k in SONGS.keys():
+	for k in SONGS:
 		song_pick.add_item(k)
 		song_keys.append(k)
 
@@ -29,7 +31,8 @@ func _ready() -> void:
 	Net.gamestart.connect(_on_start)
 
 	%Create.pressed.connect(func(): Net.create_room(song_keys[song_pick.selected]))
-	%Join.pressed.connect(func(): Net.jroomcode(code_input.text))
+	%Join.pressed.connect(_join)
+	code_input.text_submitted.connect(func(_t): _join())
 	%Drums.pressed.connect(func(): Net.p_inst("drums"))
 	%Bass.pressed.connect(func(): Net.p_inst("bass"))
 	%Synth.pressed.connect(func(): Net.p_inst("synth"))
@@ -38,30 +41,39 @@ func _ready() -> void:
 	%Back.pressed.connect(_back)
 
 	Net.sconnect()
-	_set_controls(false)
-	status.text = "connecting... (render can take a min to wake up)"
+	if Net.rcode != "":
+		_on_lobby(Net.rcode, Net.song, Net.players)
 
 
-func _exit_tree() -> void:
-	if Net.joined_room.is_connected(_on_joined): Net.joined_room.disconnect(_on_joined)
-	if Net.lobby_updated.is_connected(_on_lobby): Net.lobby_updated.disconnect(_on_lobby)
-	if Net.s_error.is_connected(_on_error): Net.s_error.disconnect(_on_error)
-	if Net.gamestart.is_connected(_on_start): Net.gamestart.disconnect(_on_start)
+func _process(delta: float) -> void:
+	var in_room = Net.rcode != ""
+	if not Net.connected:
+		status.text = "connecting... (render takea  bit)"
+		code_label.text = ""
+		players_label.text = ""
+		retry -= delta
+		if retry <= 0.0:
+			retry = 2.0
+			Net.sconnect()
+	else:
+		status.text = "waiting in room" if in_room else "connected, create or join a room"
+
+	%Create.disabled = not Net.connected or in_room
+	%Join.disabled = not Net.connected or in_room
+	%Ready.disabled = not in_room
+	_set_inst(%Drums, "drums")
+	_set_inst(%Bass, "bass")
+	_set_inst(%Synth, "synth")
 
 
-func _process(_d: float) -> void:
-	if Net.connected and status.text.begins_with("connecting"):
-		status.text = "connected, create or join a room"
-		_set_controls(true)
-	elif not Net.connected and not status.text.begins_with("connecting"):
-		status.text = "disconnected, retrying..."
-		_set_controls(false)
-		Net.sconnect()
+# greyed out = song doesnt have it or the other guy florida man'd it
+func _set_inst(button: Button, inst: String) -> void:
+	button.disabled = Net.rcode == "" or inst not in Net.avail or inst == Net.opp_instrument()
 
 
-func _set_controls(on: bool) -> void:
-	%Create.disabled = not on
-	%Join.disabled = not on
+func _join() -> void:
+	if not %Join.disabled and code_input.text.strip_edges() != "":
+		Net.jroomcode(code_input.text)
 
 
 func _on_joined(_pid: String, code: String) -> void:
@@ -69,15 +81,13 @@ func _on_joined(_pid: String, code: String) -> void:
 	err.text = ""
 
 
+# redraw everything
 func _on_lobby(code: String, song: String, players: Array) -> void:
+	## debug print("[lobby] ", code, " ", song, " ", players)
 	code_label.text = "Room: " + code
 	var idx = song_keys.find(song)
 	if idx != -1:
 		song_pick.select(idx)
-
-	%Drums.disabled = not ("drums" in Net.avail)
-	%Bass.disabled = not ("bass" in Net.avail)
-	%Synth.disabled = not ("synth" in Net.avail)
 
 	var lines := []
 	for p in players:
@@ -93,6 +103,7 @@ func _on_error(msg: String) -> void:
 
 
 func _on_start(song: String, _delay: float) -> void:
+	## debug print("[lobby] start ", song, " in ", _delay)
 	var path = SONGS.get(song, "")
 	if path == "":
 		err.text = "no level for song: " + song

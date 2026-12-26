@@ -8,7 +8,7 @@ signal gamestart(song: String, delay: float)
 signal noterec(PID: String, inst: String, lane: int, hit: bool, score: int)
 signal s_error(msg: String)
 
-var expl = WebSocketPeer.new()
+var expl: WebSocketPeer
 var url = "wss://server-8bc8.onrender.com"
 var PID = ""
 var rcode = ""
@@ -26,13 +26,18 @@ var opp_final_score := 0
 func _ready() -> void:
 	#keep doing stuff 
 	process_mode = Node.PROCESS_MODE_ALWAYS
+	new_peer()
+
+
+# fresh socket
+func new_peer() -> void:
+	expl = WebSocketPeer.new()
 	expl.heartbeat_interval = 20.0
 
 
 # actual render backend connection
 func sconnect(target = url) -> void:
-	var st = expl.get_ready_state()
-	if st == WebSocketPeer.STATE_OPEN or st == WebSocketPeer.STATE_CONNECTING:
+	if expl.get_ready_state() != WebSocketPeer.STATE_CLOSED:
 		return
 	url = target
 	expl.connect_to_url(url)
@@ -41,6 +46,11 @@ func sconnect(target = url) -> void:
 # disappear sesame room
 func leave() -> void:
 	expl.close()
+	new_peer() # or else rejoining fast breaks
+	reset_room()
+
+
+func reset_room() -> void:
 	connected = false
 	rcode = ""
 	PID = ""
@@ -49,13 +59,8 @@ func leave() -> void:
 
 # checks for new messages every frame
 func _process(_delta: float) -> void:
-	var st = expl.get_ready_state()
-	if st == WebSocketPeer.STATE_CLOSED:
-		connected = false
-		return
-
 	expl.poll()
-	st = expl.get_ready_state()
+	var st = expl.get_ready_state()
 
 	if st == WebSocketPeer.STATE_OPEN:
 		connected = true
@@ -64,12 +69,13 @@ func _process(_delta: float) -> void:
 			var data = JSON.parse_string(raw)
 			if typeof(data) == TYPE_DICTIONARY:
 				msghandle(data)
-	elif st == WebSocketPeer.STATE_CLOSED:
-		connected = false
+	elif st == WebSocketPeer.STATE_CLOSED and connected:
+		reset_room() # got dropped, room's gone anyway
 
 
 # dict -> json -> server. everything below just uses this
 func sendpkg(payload: Dictionary) -> void:
+	## debug print("[net] send: ", payload, " state: ", expl.get_ready_state())
 	if expl.get_ready_state() == WebSocketPeer.STATE_OPEN:
 		expl.send_text(JSON.stringify(payload))
 
@@ -116,6 +122,7 @@ func opp_instrument() -> String:
 
 # server to signal translation layer 
 func msghandle(msg: Dictionary) -> void:
+	## debug print("[net] got: ", msg)
 	match msg.get("type", ""):
 		"error":
 			emit_signal("s_error", msg.get("msg", "noh"))

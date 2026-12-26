@@ -3,26 +3,24 @@ extends Control
 @onready var label5: Label = $Control/TextureRect/VBoxContainer/Label5
 
 
+# uhhh go look at main.gd
 func _ready() -> void:
 	hide()
 
 
 func show_win(score: int, opp_score: int = -1) -> void:
-	var txt := str(score)
-	if opp_score >= 0:
-		txt += " vs " + str(opp_score)
-	label5.text = txt
-	if label5.has_method("changesize"):
-		label5.changesize()
+	## debug print("[win] me: ", score, " opp: ", opp_score)
+	label5.text = str(score) if opp_score < 0 else "%d vs %d" % [score, opp_score]
 	show()
 	get_tree().paused = true
 
 
-func resume():
+func resume() -> void:
 	get_tree().paused = false
 	hide()
 
 
+# online goes back to the lobby, offline just restarts
 func _on_restart_pressed() -> void:
 	resume()
 	if Net.rcode != "":

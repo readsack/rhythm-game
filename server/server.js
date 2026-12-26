@@ -5,10 +5,22 @@ const fs = require("fs");
 const path = require("path");
 const WebSocket = require("ws");
 
+// settings mainly ig. change MIN_PLAYERS 2 later. i might add more players'instruments in the future tho maybe possibly
 const PORT = process.env.PORT || 3069;
 const INDEX = path.join(__dirname, "index");
 const INST = ["drums", "bass", "synth"];
+const MIN_PLAYERS = 1;
 
+//only the instruments a song actually has charts for (change if add moar song)
+const SONG_INST = {
+  megalovania: ["synth", "drums", "bass"],
+  sugarcrash: ["synth", "drums"],
+  idol: ["synth", "drums"],
+  buzz: ["bass", "drums"],
+  rickroll: ["synth", "drums"],
+};
+
+// every room thats open rn
 const mrooms = new Map();
 
 const TYPES = {
@@ -21,6 +33,7 @@ const TYPES = {
   ".wav": "audio/wav",
 };
 
+// serves files
 const server = http.createServer((req, res) => {
   const urlPath = req.url === "/" ? "/index.html" : req.url;
   const filePath = path.join(INDEX, path.normalize(urlPath));
@@ -46,7 +59,7 @@ const server = http.createServer((req, res) => {
 const wss = new WebSocket.Server({ server });
 
 function generateRCode() {
-  const alph = "ABCDEFGHJKLMNPQRSTUVWXYZ";
+  const alph = "ABCDEFGHJKLMNPQRSTUVWXYZ"; // i refuse to be jebaited again so no I or O
   let rcode = "";
 
   for (let i = 0; i < 4; i++) {
@@ -56,11 +69,13 @@ function generateRCode() {
   return mrooms.has(rcode) ? generateRCode() : rcode;
 }
 
+
 function sendJSON(ws, payload) {
   if (ws.readyState === WebSocket.OPEN) {
     ws.send(JSON.stringify(payload));
   }
 }
+
 
 function broadcastTR(room, payload, excludeWs = null) {
   for (const player of room.players.values()) {
@@ -70,6 +85,30 @@ function broadcastTR(room, payload, excludeWs = null) {
   }
 }
 
+function songInst(room) {
+  return SONG_INST[room.song] || INST;
+}
+
+// missing/alr taken check
+function fixInstruments(room) {
+  const allowed = songInst(room);
+  const taken = new Set();
+  for (const p of room.players.values()) {
+    if (allowed.includes(p.instrument) && !taken.has(p.instrument)) {
+      taken.add(p.instrument);
+    } else {
+      p.instrument = null;
+    }
+  }
+  for (const p of room.players.values()) {
+    if (p.instrument === null) {
+      p.instrument = allowed.find((i) => !taken.has(i)) || allowed[0];
+      taken.add(p.instrument);
+    }
+  }
+}
+
+// let the people know
 function broadcastLobbyState(room) {
   const pubPlayers = Array.from(room.players.values()).map((player) => ({
     id: player.id,
@@ -82,20 +121,17 @@ function broadcastLobbyState(room) {
     type: "lobby",
     code: room.code,
     song: room.song,
+    instruments: songInst(room),
     players: pubPlayers,
   });
 }
 
-function getAVInstrument(room) {
-  const taken = new Set(
-    Array.from(room.players.values()).map((player) => player.instrument)
-  );
-  return INST.find((inst) => !taken.has(inst)) || INST[0];
-}
 
 wss.on("connection", (ws) => {
   const PID = Math.random().toString(36).slice(2, 7);
   let activeRoom = null;
+
+  ws.on("error", () => {});
 
   ws.on("message", (rawMessage) => {
     let data;
@@ -106,11 +142,13 @@ wss.on("connection", (ws) => {
     }
 
     switch (data.type) {
+      // new room
       case "create": {
+        if (activeRoom) return;
         const code = generateRCode();
         activeRoom = {
           code,
-          song: String(data.song || "creepy_nuts_daten"),
+          song: String(data.song || "megalovania"),
           players: new Map(),
           started: false,
         };
@@ -119,16 +157,20 @@ wss.on("connection", (ws) => {
         activeRoom.players.set(PID, {
           id: PID,
           ws,
-          instrument: INST[0],
+          instrument: null,
           ready: false,
+          finished: false,
           score: 0,
         });
+        fixInstruments(activeRoom);
         sendJSON(ws, { type: "joined", playerId: PID, code });
         broadcastLobbyState(activeRoom);
         break;
       }
 
+      // again max is two for now i might possibly maybe perhappenchance change that again
       case "join": {
+        if (activeRoom) return;
         const code = String(data.code || "").toUpperCase().trim();
         const room = mrooms.get(code);
 
@@ -138,32 +180,39 @@ wss.on("connection", (ws) => {
         if (room.players.size >= 2) {
           return sendJSON(ws, { type: "error", msg: "Room is full (max 2 players)." });
         }
+        if (room.started) {
+          return sendJSON(ws, { type: "error", msg: "Game already started." });
+        }
 
         activeRoom = room;
-        const instrument = getAVInstrument(room);
-
         room.players.set(PID, {
           id: PID,
           ws,
-          instrument,
+          instrument: null,
           ready: false,
+          finished: false,
           score: 0,
         });
+        fixInstruments(room);
 
         sendJSON(ws, { type: "joined", playerId: PID, code });
         broadcastLobbyState(activeRoom);
         break;
       }
 
+      // SWITCH
       case "pick_song": {
-        if (!activeRoom || !data.song) return;
+        if (!activeRoom || !data.song || activeRoom.started) return;
         activeRoom.song = String(data.song).trim();
+        fixInstruments(activeRoom);
         broadcastLobbyState(activeRoom);
         break;
       }
 
+      // 重複なし (japanese for "no duplicates" or something along those lines)
       case "pick_instrument": {
-        if (!activeRoom || !INST.includes(data.instrument)) return;
+        if (!activeRoom || activeRoom.started) return;
+        if (!songInst(activeRoom).includes(data.instrument)) return;
 
         const isTaken = Array.from(activeRoom.players.values()).some(
           (p) => p.id !== PID && p.instrument === data.instrument
@@ -171,6 +220,7 @@ wss.on("connection", (ws) => {
 
         if (!isTaken) {
           const player = activeRoom.players.get(PID);
+          if (!player) return;
           player.instrument = data.instrument;
           broadcastLobbyState(activeRoom);
         }
@@ -178,18 +228,23 @@ wss.on("connection", (ws) => {
       }
 
       case "ready": {
-        if (!activeRoom) return;
+        if (!activeRoom || activeRoom.started) return;
 
         const player = activeRoom.players.get(PID);
+        if (!player) return;
         player.ready = !player.ready;
         broadcastLobbyState(activeRoom);
 
         const allPlayersReady =
-          activeRoom.players.size >= 1 &&
+          activeRoom.players.size >= MIN_PLAYERS &&
           Array.from(activeRoom.players.values()).every((p) => p.ready);
 
-        if (allPlayersReady && !activeRoom.started) {
+        if (allPlayersReady) {
           activeRoom.started = true;
+          for (const p of activeRoom.players.values()) {
+            p.score = 0;
+            p.finished = false;
+          }
           broadcastTR(activeRoom, {
             type: "start",
             song: activeRoom.song,
@@ -199,11 +254,13 @@ wss.on("connection", (ws) => {
         break;
       }
 
+      // pass ur hit/miss to the other guy
       case "note_event": {
         if (!activeRoom) return;
 
         const player = activeRoom.players.get(PID);
-        player.score = data.score;
+        if (!player) return;
+        player.score = Number(data.score) || 0;
 
         broadcastTR(
           activeRoom,
@@ -213,15 +270,34 @@ wss.on("connection", (ws) => {
             instrument: player.instrument,
             lane: data.lane,
             hit: data.hit,
-            score: data.score,
+            score: player.score,
           },
           ws
         );
         break;
       }
+
+      case "finish": {
+        if (!activeRoom) return;
+        const player = activeRoom.players.get(PID);
+        if (!player) return;
+        player.finished = true;
+
+        const allDone = Array.from(activeRoom.players.values()).every((p) => p.finished);
+        if (allDone) {
+          activeRoom.started = false;
+          for (const p of activeRoom.players.values()) {
+            p.ready = false;
+            p.finished = false;
+          }
+          broadcastLobbyState(activeRoom);
+        }
+        break;
+      }
     }
   });
 
+    // treating empty rooms/if someone leaves
   ws.on("close", () => {
     if (!activeRoom) return;
 
@@ -230,6 +306,11 @@ wss.on("connection", (ws) => {
     if (activeRoom.players.size === 0) {
       mrooms.delete(activeRoom.code);
     } else {
+      activeRoom.started = false;
+      for (const p of activeRoom.players.values()) {
+        p.ready = false;
+        p.finished = false;
+      }
       broadcastLobbyState(activeRoom);
     }
   });
